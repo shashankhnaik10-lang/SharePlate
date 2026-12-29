@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SharePlate — Good food deserves a good next stop</title>
+  <meta
+    name="description"
+    content="SharePlate connects local businesses, cafeterias, and event organizers with nearby people and NGOs to reduce food waste by sharing surplus food."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#102A1F',
+              900: '#1B4332',
+              800: '#23533E',
+              700: '#2D6A4F',
+              600: '#3B8263',
+              100: '#E6EFE8',
+              50: '#F2F7F3'
+            },
+            cream: {
+              50: '#FDFBF6',
+              100: '#FBF7EE',
+              200: '#F3EBDA',
+              300: '#E6DAC0'
+            },
+            sage: {
+              50: '#F4F7F4',
+              100: '#E5EDE6',
+              200: '#C9D9CC',
+              300: '#A3BEAA',
+              500: '#6B8E76'
+            },
+            amberwarm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+              800: '#92400E'
+            }
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 8px 30px -10px rgba(27, 67, 50, 0.12)',
+            card: '0 4px 20px -6px rgba(27, 67, 50, 0.10)',
+            hover: '0 14px 32px -12px rgba(27, 67, 50, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #fbf7ee;
+      color: #1f2a24;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    :focus-visible {
+      outline: 3px solid #d97706;
+      outline-offset: 2px;
+    }
+    .radar-pulse {
+      animation: pulseRing 2.6s ease-out infinite;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.75; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .radar-pulse, .toast-enter { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amberwarm-200 selection:text-forest-950">
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-forest-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream-50"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-sage-200/80 bg-cream-50/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 rounded-xl pr-2" aria-label="SharePlate home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest-900 text-cream-50 shadow-sm">
+          <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="17" r="10" stroke="#FBF7EE" stroke-width="2.2" />
+            <path d="M10 17.5C10 14.2 12.7 11.5 16 11.5C19.3 11.5 22 14.2 22 17.5" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M16 7C16 7 18.8 5.4 20 7.4C20.8 8.8 18.2 10.6 16 10.6C13.8 10.6 11.2 8.8 12 7.4C13.2 5.4 16 7 16 7Z" fill="#A3BEAA" />
+            <circle cx="16" cy="18.2" r="2.2" fill="#F59E0B" />
+          </svg>
+        </span>
+        <div>
+          <span class="font-display text-xl font-bold tracking-tight text-forest-900">SharePlate</span>
+          <span class="hidden text-[11px] font-medium tracking-wide text-sage-500 sm:block">Community Food Rescue</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+        <a href="#find-food" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-forest-900 transition hover:bg-sage-100">Find Food</a>
+        <a href="#share-food" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-forest-900 transition hover:bg-sage-100">Share Food</a>
+        <a href="#nearby-ngos" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-forest-900 transition hover:bg-sage-100">Nearby NGOs</a>
+        <a href="#our-impact" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-forest-900 transition hover:bg-sage-100">Our Impact</a>
+        <a href="#my-reservations" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-sage-500 transition hover:bg-sage-100 hover:text-forest-900">My Reservations</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Notification Bell -->
+        <button
+          id="btn-notifications"
+          type="button"
+          class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-sage-200 bg-white text-forest-900 shadow-sm transition hover:border-forest-600 hover:bg-sage-50"
+          aria-label="Open simulated NGO alerts drawer"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span
+            id="unread-badge"
+            class="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amberwarm-600 px-1 text-[11px] font-bold text-white shadow-sm"
+            aria-live="polite"
+          >
+            0
+          </span>
+        </button>
+
+        <!-- Visual Demo Sign In -->
+        <button
+          id="btn-signin"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl border border-forest-800/20 bg-forest-900 px-3.5 py-2 text-sm font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800"
+        >
+          <svg class="h-4 w-4 text-amberwarm-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="signin-label">Sign In</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="btn-mobile-menu"
+          type="button"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-sage-200 bg-white text-forest-900 lg:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-sage-200 bg-cream-50 px-4 pb-4 pt-2 lg:hidden">
+      <div class="grid gap-1">
+        <a href="#find-food" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sage-100">Find Food</a>
+        <a href="#share-food" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sage-100">Share Food</a>
+        <a href="#nearby-ngos" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sage-100">Nearby NGOs</a>
+        <a href="#our-impact" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sage-100">Our Impact</a>
+        <a href="#my-reservations" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sage-100">My Reservations</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="relative overflow-hidden border-b border-sage-200/70 bg-gradient-to-br from-cream-50 via-cream-100 to-sage-100/70">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amberwarm-200/35 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-forest-100/90 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sage-200 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-forest-800 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-amberwarm-500"></span>
+            Hackathon Demo &bull; Browser-local prototype with simulated NGO alerts
+          </div>
+
+          <h1 class="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight text-forest-950 sm:text-5xl lg:text-[3.5rem]">
+            Good food deserves a good next stop.
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-forest-900/80 sm:text-lg">
+            SharePlate bridges local bakeries, office cafeterias, and event organizers with nearby neighbors and NGOs.
+            Discover fresh surplus meals before they go to waste, track donor-supplied expiry times, and preview nearby
+            community kitchens in seconds.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#find-food"
+              class="inline-flex items-center gap-2 rounded-2xl bg-forest-900 px-6 py-3.5 text-sm font-semibold text-cream-50 shadow-soft transition hover:-translate-y-0.5 hover:bg-forest-800 sm:text-base"
+            >
+              <svg class="h-5 w-5 text-amberwarm-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              Find food nearby
+            </a>
+            <a
+              href="#share-food"
+              class="inline-flex items-center gap-2 rounded-2xl border-2 border-forest-800/20 bg-white px-6 py-3.5 text-sm font-semibold text-forest-900 shadow-sm transition hover:-translate-y-0.5 hover:border-amberwarm-500 hover:bg-amberwarm-50 sm:text-base"
+            >
+              <svg class="h-5 w-5 text-amberwarm-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="16" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+              </svg>
+              Share extra food
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-sage-500 sm:text-sm">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Required expiry tracking
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Haversine NGO proximity matching
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+              Zero sign-up required
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Community Illustration Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl border border-sage-200 bg-white p-5 shadow-soft sm:p-6">
+            <div class="overflow-hidden rounded-2xl bg-forest-50">
+              <svg viewBox="0 0 420 270" class="h-auto w-full" role="img" aria-label="Warm illustration of shared meal bowls, fresh bread, and produce ready for community pickup">
+                <defs>
+                  <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#E6EFE8" />
+                    <stop offset="60%" stop-color="#FBF7EE" />
+                    <stop offset="100%" stop-color="#FEF3C7" />
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="270" fill="url(#heroBg)" />
+                <circle cx="350" cy="52" r="36" fill="#FDE68A" opacity="0.7" />
+                <path d="M0 198 Q120 170 240 196 T420 186 V270 H0 Z" fill="#C9D9CC" opacity="0.55" />
+                <!-- Table -->
+                <rect x="26" y="188" width="368" height="18" rx="9" fill="#1B4332" />
+                <rect x="52" y="206" width="16" height="52" rx="4" fill="#23533E" />
+                <rect x="352" y="206" width="16" height="52" rx="4" fill="#23533E" />
+                <!-- Left Produce Crate -->
+                <rect x="48" y="138" width="102" height="50" rx="8" fill="#B45309" />
+                <rect x="48" y="154" width="102" height="6" fill="#92400E" />
+                <circle cx="76" cy="134" r="15" fill="#D97706" />
+                <circle cx="102" cy="128" r="16" fill="#2D6A4F" />
+                <circle cx="126" cy="134" r="14" fill="#F59E0B" />
+                <path d="M98 112 C95 100 109 98 112 109" stroke="#1B4332" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M68 122 C63 108 82 104 82 119" fill="#40916C" />
+                <!-- Center Meal Bowl -->
+                <ellipse cx="212" cy="142" rx="56" ry="20" fill="#FDE68A" />
+                <path d="M156 142 C156 184 180 192 212 192 C244 192 268 184 268 142 Z" fill="#2D6A4F" />
+                <path d="M168 146 H256" stroke="#A3BEAA" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+                <circle cx="195" cy="136" r="8" fill="#D97706" />
+                <circle cx="214" cy="130" r="9" fill="#40916C" />
+                <circle cx="233" cy="136" r="7" fill="#B45309" />
+                <!-- Steam curls -->
+                <path d="M196 109 C190 98 202 90 196 78" stroke="#6B8E76" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7" />
+                <path d="M214 104 C208 92 220 84 214 70" stroke="#D97706" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.65" />
+                <path d="M232 109 C226 98 238 90 232 78" stroke="#6B8E76" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7" />
+                <!-- Right Bakery Loaf -->
+                <ellipse cx="328" cy="166" rx="48" ry="24" fill="#D97706" />
+                <ellipse cx="328" cy="160" rx="42" ry="18" fill="#F59E0B" />
+                <path d="M304 152 L314 166 M324 148 L334 164 M344 152 L352 164" stroke="#FEF3C7" stroke-width="3.2" stroke-linecap="round" />
+                <!-- Floating Match Pin -->
+                <g transform="translate(274, 34)">
+                  <rect width="120" height="44" rx="14" fill="#FFFFFF" opacity="0.95" />
+                  <circle cx="22" cy="22" r="10" fill="#E6EFE8" />
+                  <circle cx="22" cy="22" r="4" fill="#1B4332" />
+                  <text x="40" y="19" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1B4332">3 NGOs nearby</text>
+                  <text x="40" y="32" font-family="system-ui, sans-serif" font-size="9" fill="#6B8E76">Matched in 1.2 km</text>
+                </g>
+              </svg>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-2xl bg-sage-50 px-2 py-3">
+                <p class="font-display text-xl font-bold text-forest-900" id="hero-active-count">0</p>
+                <p class="text-[11px] font-medium text-sage-500">Active listings</p>
+              </div>
+              <div class="rounded-2xl bg-amberwarm-50 px-2 py-3">
+                <p class="font-display text-xl font-bold text-amberwarm-800" id="hero-portions-count">0</p>
+                <p class="text-[11px] font-medium text-amberwarm-700">Portions left</p>
+              </div>
+              <div class="rounded-2xl bg-forest-50 px-2 py-3">
+                <p class="font-display text-xl font-bold text-forest-800" id="hero-ngo-count">8</p>
+                <p class="text-[11px] font-medium text-sage-500">Demo NGOs</p>
+              </div>
+            </div>
+            <p class="mt-3 text-center text-[11px] text-sage-500">
+              Sample listings shown immediately. Donor-supplied expiry &amp; demo statistics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find Food Section -->
+    <section id="find-food" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amberwarm-700">Surplus Marketplace</p>
+          <h2 class="mt-1 font-display text-3xl font-bold text-forest-950 sm:text-4xl">Find Food Nearby</h2>
+          <p class="mt-2 max-w-2xl text-sm text-forest-900/75 sm:text-base">
+            Browse available surplus meals, bakery loaves, and produce boxes. Expired items are clearly flagged and cannot be reserved.
+          </p>
+        </div>
+
+        <!-- Location Sort Controls -->
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <button
+            id="btn-find-location"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-2xl border border-forest-800/20 bg-white px-4 py-2.5 text-sm font-semibold text-forest-900 shadow-sm transition hover:border-forest-600 hover:bg-forest-50"
+          >
+            <svg class="h-4 w-4 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+              <circle cx="12" cy="12" r="7" />
+            </svg>
+            Use my current location
+          </button>
+
+          <label for="find-demo-area" class="sr-only">Or pick a demo pickup area</label>
+          <select
+            id="find-demo-area"
+            class="rounded-2xl border border-sage-200 bg-white px-3.5 py-2.5 text-sm font-medium text-forest-900 shadow-sm transition hover:border-forest-600"
+          >
+            <option value="">Demo area fallback…</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Find Location Status Banner -->
+      <div
+        id="find-location-status"
+        class="mt-4 hidden items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-sm"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="mt-6 flex flex-col gap-4 rounded-3xl border border-sage-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div class="relative flex-1 lg:max-w-md">
+          <label for="search-food" class="sr-only">Search by food name</label>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-sage-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="search-food"
+            type="search"
+            placeholder="Search by food name…"
+            class="w-full rounded-2xl border border-sage-200 bg-cream-50 py-2.5 pl-10 pr-4 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by food category">
+          <button type="button" data-category="All" class="category-pill rounded-full bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 transition sm:text-sm">All</button>
+          <button type="button" data-category="Meals" class="category-pill rounded-full border border-sage-200 bg-cream-50 px-4 py-2 text-xs font-semibold text-forest-900 transition hover:bg-sage-100 sm:text-sm">Meals</button>
+          <button type="button" data-category="Bakery" class="category-pill rounded-full border border-sage-200 bg-cream-50 px-4 py-2 text-xs font-semibold text-forest-900 transition hover:bg-sage-100 sm:text-sm">Bakery</button>
+          <button type="button" data-category="Produce" class="category-pill rounded-full border border-sage-200 bg-cream-50 px-4 py-2 text-xs font-semibold text-forest-900 transition hover:bg-sage-100 sm:text-sm">Produce</button>
+        </div>
+
+        <p id="listings-count" class="text-xs font-semibold text-sage-500 sm:text-sm" aria-live="polite"></p>
+      </div>
+
+      <!-- Safety note inline -->
+      <p class="mt-3 text-xs text-sage-500">
+        Note: Food, allergen details, and expiry dates are supplied by donors. Contact donors for more information; expiry does not guarantee food safety. Browsing coordinates stay in memory for this session only.
+      </p>
+
+      <!-- Listings Grid -->
+      <div id="listings-grid" class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+    </section>
+
+    <!-- My Reservations Section -->
+    <section id="my-reservations" class="border-y border-sage-200/80 bg-cream-200/45 py-14">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-forest-700">Your Pickups</p>
+            <h2 class="mt-1 font-display text-3xl font-bold text-forest-950">My Reservations</h2>
+            <p class="mt-1.5 text-sm text-forest-900/75">
+              Review reserved portions, pickup windows, and donor-supplied food expiry times. Saved locally in this browser.
+            </p>
+          </div>
+          <span id="reservations-summary" class="inline-flex w-fit items-center rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-forest-800 shadow-sm">
+            0 reservations
+          </span>
+        </div>
+        <div id="reservations-list" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- Share Food Section -->
+    <section id="share-food" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-amberwarm-700">Donate Surplus</p>
+        <h2 class="mt-1 font-display text-3xl font-bold text-forest-950 sm:text-4xl">Share Extra Food</h2>
+        <p class="mt-2 text-sm text-forest-900/75 sm:text-base">
+          List surplus meals, baked goods, or produce from your cafe, cafeteria, or event. Valid listings trigger simulated in-app alerts for the three nearest NGOs.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Form Column -->
+        <form
+          id="share-form"
+          novalidate
+          class="space-y-6 rounded-3xl border border-sage-200 bg-white p-5 shadow-card sm:p-8 lg:col-span-7"
+        >
+          <div id="form-error-summary" class="hidden rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900" role="alert"></div>
+
+          <!-- Basic Details -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="field-foodName" class="block text-sm font-semibold text-forest-900">
+                Food name <span class="text-amberwarm-700">*</span>
+              </label>
+              <input id="field-foodName" name="foodName" type="text" required placeholder="e.g., Warm Vegetable Pulao Trays"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white" />
+              <p id="err-foodName" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="field-donorName" class="block text-sm font-semibold text-forest-900">
+                Donor name <span class="text-amberwarm-700">*</span>
+              </label>
+              <input id="field-donorName" name="donorName" type="text" required placeholder="e.g., Green Leaf Cafeteria"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white" />
+              <p id="err-donorName" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="field-category" class="block text-sm font-semibold text-forest-900">
+                Category <span class="text-amberwarm-700">*</span>
+              </label>
+              <select id="field-category" name="category" required
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 focus:border-forest-600 focus:bg-white">
+                <option value="Meals">Meals</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Produce">Produce</option>
+              </select>
+              <p id="err-category" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="field-description" class="block text-sm font-semibold text-forest-900">
+                Description <span class="text-amberwarm-700">*</span>
+              </label>
+              <textarea id="field-description" name="description" rows="3" required
+                placeholder="Briefly describe the food, packaging, and how it was prepared today…"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white"></textarea>
+              <p id="err-description" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="field-portions" class="block text-sm font-semibold text-forest-900">
+                Portion count <span class="text-amberwarm-700">*</span>
+              </label>
+              <input id="field-portions" name="portions" type="number" min="1" max="1000" step="1" required value="15"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 focus:border-forest-600 focus:bg-white" />
+              <p id="err-portions" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="field-photoUrl" class="block text-sm font-semibold text-forest-900">
+                Photo URL <span class="text-xs font-normal text-sage-500">(optional)</span>
+              </label>
+              <input id="field-photoUrl" name="photoUrl" type="url" placeholder="https://example.com/food.jpg"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white" />
+              <p id="err-photoUrl" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+          </div>
+
+          <!-- Illustration Selector -->
+          <div>
+            <p class="block text-sm font-semibold text-forest-900">Or pick a local food illustration</p>
+            <p class="mt-0.5 text-xs text-sage-500">Used automatically if no Photo URL is provided or if an image URL fails to load.</p>
+            <div id="illustration-picker" class="mt-2.5 grid grid-cols-3 gap-2.5 sm:grid-cols-6" role="radiogroup" aria-label="Food illustration selector"></div>
+          </div>
+
+          <!-- Pickup Window & Required Food Expiry -->
+          <div class="rounded-2xl border border-amberwarm-200 bg-amberwarm-50/60 p-4 sm:p-5">
+            <h3 class="font-display text-lg font-bold text-forest-950">Pickup Window &amp; Food Expiry</h3>
+            <p class="mt-0.5 text-xs text-amberwarm-800">
+              Food expiry is required, must be in the future, and pickup must end at or before expiry.
+            </p>
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="field-pickupStart" class="block text-sm font-semibold text-forest-900">
+                  Pickup start date &amp; time <span class="text-amberwarm-700">*</span>
+                </label>
+                <input id="field-pickupStart" name="pickupStart" type="datetime-local" required
+                  class="mt-1.5 w-full rounded-xl border border-sage-200 bg-white px-3 py-2.5 text-sm text-forest-950 focus:border-forest-600" />
+                <p id="err-pickupStart" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="field-pickupEnd" class="block text-sm font-semibold text-forest-900">
+                  Pickup end date &amp; time <span class="text-amberwarm-700">*</span>
+                </label>
+                <input id="field-pickupEnd" name="pickupEnd" type="datetime-local" required
+                  class="mt-1.5 w-full rounded-xl border border-sage-200 bg-white px-3 py-2.5 text-sm text-forest-950 focus:border-forest-600" />
+                <p id="err-pickupEnd" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="field-foodExpiry" class="block text-sm font-semibold text-amberwarm-800">
+                  Food expiry date &amp; time <span class="text-red-700">*</span>
+                </label>
+                <input id="field-foodExpiry" name="foodExpiry" type="datetime-local" required
+                  class="mt-1.5 w-full rounded-xl border-2 border-amberwarm-500/70 bg-white px-3 py-2.5 text-sm font-medium text-forest-950 focus:border-forest-700" />
+                <p class="mt-1 text-[11px] text-amberwarm-800">
+                  Donor-supplied estimate — does not guarantee food safety. Shown on cards, reservations, and NGO demo alerts.
+                </p>
+                <p id="err-foodExpiry" class="mt-1 hidden text-xs font-semibold text-red-700" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Allergens & Storage -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="field-allergens" class="block text-sm font-semibold text-forest-900">
+                Allergen details <span class="text-amberwarm-700">*</span>
+              </label>
+              <input id="field-allergens" name="allergens" type="text" required placeholder="e.g., Dairy, tree nuts (or None declared)"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white" />
+              <p id="err-allergens" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+            </div>
+
+            <div>
+              <label for="field-storageInstructions" class="block text-sm font-semibold text-forest-900">
+                Storage instructions <span class="text-xs font-normal text-sage-500">(optional)</span>
+              </label>
+              <input id="field-storageInstructions" name="storageInstructions" type="text" placeholder="e.g., Keep refrigerated below 5°C"
+                class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <!-- Pickup Location & Coordinates -->
+          <div class="rounded-2xl border border-sage-200 bg-sage-50/70 p-4 sm:p-5">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="font-display text-lg font-bold text-forest-950">Pickup Area &amp; Coordinates</h3>
+                <p class="text-xs text-sage-500">Enter your own pickup label — we never invent street addresses from coordinates.</p>
+              </div>
+              <button
+                id="btn-share-location"
+                type="button"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-forest-800/20 bg-white px-3.5 py-2 text-xs font-semibold text-forest-900 shadow-sm transition hover:bg-forest-50 sm:text-sm"
+              >
+                <svg class="h-4 w-4 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+                  <circle cx="12" cy="12" r="7" />
+                </svg>
+                Use my current location
+              </button>
+            </div>
+
+            <div
+              id="share-location-status"
+              class="mt-3 hidden rounded-xl border px-3 py-2 text-xs font-medium"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="field-pickupArea" class="block text-sm font-semibold text-forest-900">
+                  Pickup address or area <span class="text-amberwarm-700">*</span>
+                </label>
+                <input id="field-pickupArea" name="pickupArea" type="text" required placeholder="e.g., 12th Main, Indiranagar (Main Gate)"
+                  class="mt-1.5 w-full rounded-xl border border-sage-200 bg-white px-3.5 py-2.5 text-sm text-forest-950 placeholder:text-sage-500 focus:border-forest-600" />
+                <p id="err-pickupArea" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="share-demo-area" class="block text-xs font-semibold text-forest-800">
+                  Seeded demo pickup area (fallback if location is denied/unavailable)
+                </label>
+                <select id="share-demo-area"
+                  class="mt-1 w-full rounded-xl border border-sage-200 bg-white px-3 py-2 text-sm text-forest-950 focus:border-forest-600">
+                  <option value="">Choose a demo Bengaluru neighborhood…</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="field-latitude" class="block text-sm font-semibold text-forest-900">
+                  Latitude <span class="text-amberwarm-700">*</span>
+                </label>
+                <input id="field-latitude" name="latitude" type="number" step="any" min="-90" max="90" required placeholder="12.9784"
+                  class="mt-1.5 w-full rounded-xl border border-sage-200 bg-white px-3.5 py-2.5 text-sm text-forest-950 focus:border-forest-600" />
+                <p id="err-latitude" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="field-longitude" class="block text-sm font-semibold text-forest-900">
+                  Longitude <span class="text-amberwarm-700">*</span>
+                </label>
+                <input id="field-longitude" name="longitude" type="number" step="any" min="-180" max="180" required placeholder="77.6408"
+                  class="mt-1.5 w-full rounded-xl border border-sage-200 bg-white px-3.5 py-2.5 text-sm text-forest-950 focus:border-forest-600" />
+                <p id="err-longitude" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+              </div>
+            </div>
+
+            <label class="mt-4 flex cursor-pointer items-start gap-2.5 rounded-xl bg-white p-3 text-xs text-forest-900 shadow-sm">
+              <input id="field-confirmCoords" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-sage-300 text-forest-900 focus:ring-amberwarm-500" />
+              <span>
+                <strong>I confirm these coordinates are the actual pickup location</strong> and understand they will be saved with this listing only after I submit.
+              </span>
+            </label>
+            <p id="err-confirmCoords" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs text-sage-500">
+              Alerts created on submit are <strong>simulated in-app only</strong>.
+            </p>
+            <button
+              id="btn-submit-listing"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-forest-900 px-6 py-3.5 text-sm font-semibold text-cream-50 shadow-soft transition hover:bg-forest-800 disabled:opacity-60"
+            >
+              <svg class="h-4 w-4 text-amberwarm-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+              </svg>
+              Post food listing
+            </button>
+          </div>
+        </form>
+
+        <!-- Live NGO Proximity Preview Column -->
+        <aside class="lg:col-span-5">
+          <div class="sticky top-24 space-y-4 rounded-3xl border border-sage-200 bg-white p-5 shadow-card sm:p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-amberwarm-700">Live Preview</p>
+                <h3 class="mt-0.5 font-display text-xl font-bold text-forest-950">NGO Proximity Preview</h3>
+              </div>
+              <span class="rounded-full bg-sage-100 px-2.5 py-1 text-[11px] font-semibold text-forest-800">Top 3 alerted</span>
+            </div>
+
+            <div class="rounded-2xl border border-sage-200 bg-forest-50 p-3">
+              <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-forest-800">
+                <span>Schematic demo view — not a street map</span>
+                <span id="preview-origin-label" class="text-sage-500">Waiting for coords</span>
+              </div>
+              <svg id="preview-radar-svg" viewBox="0 0 320 230" class="h-auto w-full" role="img" aria-label="Live NGO proximity preview schematic radar"></svg>
+            </div>
+
+            <div>
+              <p class="text-xs font-semibold text-forest-900">Nearest fictional NGOs (sorted via Haversine API)</p>
+              <div id="preview-ngo-list" class="mt-2.5 space-y-2.5 text-sm"></div>
+            </div>
+
+            <div class="rounded-2xl bg-amberwarm-50 p-3 text-xs text-amberwarm-800">
+              Submitting sends a simulated in-app notification to the top 3 nearest NGOs above. No emails or SMS messages are sent.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Nearby NGOs & Interactive SVG Proximity Radar -->
+    <section id="nearby-ngos" class="border-y border-sage-200/80 bg-forest-950 py-14 text-cream-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-amberwarm-200">Proximity Matching</p>
+            <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Nearby NGOs &amp; Schematic Radar</h2>
+            <p class="mt-2 max-w-2xl text-sm text-sage-200">
+              Explore our fictional Bengaluru NGO directory matched with the Haversine formula in Node.js. Select any food listing or demo area to recalculate distances live.
+            </p>
+          </div>
+
+          <div class="w-full lg:w-80">
+            <label for="radar-target-select" class="block text-xs font-semibold text-amberwarm-200">
+              Center radar on pickup location
+            </label>
+            <select
+              id="radar-target-select"
+              class="mt-1.5 w-full rounded-xl border border-forest-700 bg-forest-900 px-3.5 py-2.5 text-sm font-medium text-white focus:border-amberwarm-200"
+            ></select>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Interactive SVG Radar -->
+          <div class="rounded-3xl border border-forest-700/80 bg-forest-900/90 p-4 shadow-soft sm:p-6 lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+              <span class="inline-flex items-center gap-2 rounded-full bg-amberwarm-500/20 px-3 py-1 text-xs font-semibold text-amberwarm-200">
+                <span class="h-2 w-2 rounded-full bg-amberwarm-200"></span>
+                Schematic demo view — not a street map
+              </span>
+              <span id="radar-scale-label" class="text-xs font-medium text-sage-200">Calculating distances…</span>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-forest-700/60 bg-[#0d241a]">
+              <svg id="main-radar-svg" viewBox="0 0 600 440" class="h-auto w-full" role="img" aria-label="Interactive schematic proximity radar displaying selected pickup point and nearby NGOs"></svg>
+            </div>
+
+            <div id="radar-selected-readout" class="mt-4 rounded-2xl border border-forest-700 bg-forest-950/70 p-3.5 text-xs text-sage-100 sm:text-sm">
+              Hover or click any NGO marker on the radar to inspect its distance and demo contact details.
+            </div>
+          </div>
+
+          <!-- NGO Directory List -->
+          <div class="flex flex-col rounded-3xl border border-forest-700/80 bg-white/95 p-4 text-forest-950 shadow-soft sm:p-5 lg:col-span-5">
+            <div class="flex items-center justify-between border-b border-sage-200 pb-3">
+              <div>
+                <h3 class="font-display text-lg font-bold text-forest-950">Fictional NGO Directory</h3>
+                <p class="text-xs text-sage-500">Sorted nearest to farthest from selected pickup</p>
+              </div>
+              <span id="ngo-dir-count" class="rounded-full bg-forest-100 px-2.5 py-1 text-xs font-bold text-forest-900">0</span>
+            </div>
+            <div id="ngo-directory-list" class="mt-3 max-h-[430px] space-y-2.5 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Impact Section -->
+    <section id="our-impact" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amberwarm-700">Community Snapshot</p>
+          <h2 class="mt-1 font-display text-3xl font-bold text-forest-950 sm:text-4xl">Our Impact</h2>
+          <p class="mt-1.5 text-sm text-forest-900/75">
+            Live metrics update immediately as you post listings, reserve portions, or mark food collected.
+          </p>
+        </div>
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-amberwarm-200 bg-amberwarm-50 px-3.5 py-1.5 text-xs font-semibold text-amberwarm-800">
+          Demo statistics &bull; Current browser only
+        </span>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-3xl border border-sage-200 bg-white p-6 shadow-card">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest-100 text-forest-800">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+              <line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" />
+            </svg>
+          </div>
+          <p class="mt-4 font-display text-4xl font-bold text-forest-950" id="stat-portions">0</p>
+          <p class="mt-1 text-sm font-semibold text-forest-800">Total portions shared</p>
+          <p class="mt-0.5 text-xs text-sage-500">Demo portions posted &amp; offered</p>
+        </div>
+
+        <div class="rounded-3xl border border-sage-200 bg-white p-6 shadow-card">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-100 text-forest-800">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <p class="mt-4 font-display text-4xl font-bold text-forest-950" id="stat-collected">0</p>
+          <p class="mt-1 text-sm font-semibold text-forest-800">Listings collected</p>
+          <p class="mt-0.5 text-xs text-sage-500">Marked picked up in this demo</p>
+        </div>
+
+        <div class="rounded-3xl border border-sage-200 bg-white p-6 shadow-card">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-amberwarm-100 text-amberwarm-800">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <p class="mt-4 font-display text-4xl font-bold text-forest-950" id="stat-donors">0</p>
+          <p class="mt-1 text-sm font-semibold text-forest-800">Active donors</p>
+          <p class="mt-0.5 text-xs text-sage-500">Unique contributors (demo)</p>
+        </div>
+
+        <div class="rounded-3xl border border-sage-200 bg-white p-6 shadow-card">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-200 text-forest-900">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </div>
+          <p class="mt-4 font-display text-4xl font-bold text-forest-950" id="stat-alerts">0</p>
+          <p class="mt-1 text-sm font-semibold text-forest-800">NGO demo alerts created</p>
+          <p class="mt-0.5 text-xs text-sage-500">Simulated in-app only</p>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="mt-6 rounded-3xl border border-sage-200 bg-white p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-lg font-bold text-forest-950">Portions by Category (Demo Breakdown)</h3>
+          <span id="stat-reserved-inline" class="text-xs font-semibold text-forest-700"></span>
+        </div>
+        <div id="impact-bars" class="mt-4 grid gap-4 md:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Privacy & Footer -->
+  <footer class="border-t border-sage-200 bg-cream-200/70">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-sage-200 bg-white/80 p-4 text-xs leading-relaxed text-forest-900/80">
+          <h3 class="font-semibold text-forest-950">Browser-Local Storage &amp; Privacy</h3>
+          <p class="mt-1.5">
+            Food listings, reservations, simulated alerts, read/unread state, and demo reports are saved in your browser's
+            <code>localStorage</code> and are not shared with other users. Browsing users' current coordinates are kept in memory for the active session only and never persisted.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-sage-200 bg-white/80 p-4 text-xs leading-relaxed text-forest-900/80">
+          <h3 class="font-semibold text-forest-950">Food Safety &amp; Allergen Disclaimer</h3>
+          <p class="mt-1.5">
+            Food descriptions and allergen details are supplied by donors. Recipients should contact donors directly for more information.
+            Food expiry dates and times are donor-supplied and do not guarantee food safety.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-sage-200 bg-white/80 p-4 text-xs leading-relaxed text-forest-900/80">
+          <h3 class="font-semibold text-forest-950">Simulated Demo Features</h3>
+          <p class="mt-1.5">
+            NGO profiles and contacts are fictional. Alerts are simulated in-app only — no real emails, SMS messages, or external notifications are sent.
+            The radar is a schematic demo view, not a street map.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-sage-200 pt-6 sm:flex-row sm:items-center">
+        <p class="text-xs text-sage-500">
+          <strong>SharePlate</strong> &bull; Hackathon Web Application &bull; Flask + Node.js + Vercel Services
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="reports-count-badge" class="text-xs font-medium text-sage-500">0 demo reports saved</span>
+          <button
+            id="btn-reset-demo"
+            type="button"
+            class="rounded-xl border border-sage-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-forest-900 transition hover:border-amberwarm-600 hover:bg-amberwarm-50"
+          >
+            Reset demo data
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Bell Drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 hidden bg-forest-950/45 backdrop-blur-sm" aria-hidden="true"></div>
+  <aside
+    id="notifications-drawer"
+    class="fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-cream-50 shadow-2xl transition-transform duration-300"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="flex items-center justify-between border-b border-sage-200 bg-white px-5 py-4">
+      <div>
+        <h2 id="drawer-title" class="font-display text-xl font-bold text-forest-950">NGO Demo Alerts</h2>
+        <p class="text-xs text-sage-500">Simulated in-app only &bull; no real email/SMS sent</p>
+      </div>
+      <button
+        id="btn-close-drawer"
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-xl border border-sage-200 text-forest-900 hover:bg-sage-100"
+        aria-label="Close notifications drawer"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between border-b border-sage-200 bg-amberwarm-50 px-5 py-2.5 text-xs">
+      <span id="drawer-unread-summary" class="font-semibold text-amberwarm-800">0 unread alerts</span>
+      <button id="btn-mark-all-read" type="button" class="font-semibold text-forest-800 underline underline-offset-2 hover:text-forest-950">
+        Mark all as read
+      </button>
+    </div>
+
+    <div id="alerts-list" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
+  </aside>
+
+  <!-- Reserve Modal -->
+  <div id="reserve-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="w-full max-w-lg rounded-3xl border border-sage-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-amberwarm-700">Reserve Surplus Food</p>
+          <h2 id="reserve-modal-title" class="mt-0.5 font-display text-2xl font-bold text-forest-950">Confirm Reservation</h2>
+        </div>
+        <button type="button" data-close-modal="reserve-modal" class="flex h-9 w-9 items-center justify-center rounded-xl border border-sage-200 hover:bg-sage-100" aria-label="Close reservation modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div id="reserve-modal-details" class="mt-4 rounded-2xl bg-cream-100 p-4 text-sm text-forest-900"></div>
+
+      <form id="reserve-form" class="mt-5 space-y-4">
+        <div>
+          <label for="reserve-portions" class="block text-sm font-semibold text-forest-900">Portions to reserve</label>
+          <div class="mt-1.5 flex items-center gap-2">
+            <button id="reserve-dec" type="button" class="h-10 w-10 rounded-xl border border-sage-200 bg-cream-50 text-lg font-bold text-forest-900 hover:bg-sage-100" aria-label="Decrease portions">-</button>
+            <input id="reserve-portions" type="number" min="1" step="1" value="1" class="w-24 rounded-xl border border-sage-200 bg-white px-3 py-2 text-center text-sm font-bold text-forest-950" />
+            <button id="reserve-inc" type="button" class="h-10 w-10 rounded-xl border border-sage-200 bg-cream-50 text-lg font-bold text-forest-900 hover:bg-sage-100" aria-label="Increase portions">+</button>
+            <span id="reserve-max-hint" class="text-xs text-sage-500"></span>
+          </div>
+          <p id="err-reserve-portions" class="mt-1 hidden text-xs font-medium text-red-700" role="alert"></p>
+        </div>
+
+        <div>
+          <label for="reserve-recipient" class="block text-sm font-semibold text-forest-900">Your name / organization <span class="text-xs font-normal text-sage-500">(optional)</span></label>
+          <input id="reserve-recipient" type="text" placeholder="e.g., Asha (Volunteer)" class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950" />
+        </div>
+
+        <p class="rounded-xl bg-amberwarm-50 p-3 text-xs text-amberwarm-800">
+          Allergen &amp; expiry details are supplied by the donor and do not guarantee food safety. Demo reservation stored locally in this browser.
+        </p>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" data-close-modal="reserve-modal" class="rounded-xl border border-sage-200 px-4 py-2.5 text-sm font-semibold text-forest-900 hover:bg-sage-100">Cancel</button>
+          <button type="submit" class="rounded-xl bg-forest-900 px-5 py-2.5 text-sm font-semibold text-cream-50 hover:bg-forest-800">Confirm reservation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="w-full max-w-md rounded-3xl border border-sage-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-red-700">Demo Safety Report</p>
+          <h2 id="report-modal-title" class="mt-0.5 font-display text-xl font-bold text-forest-950">Report Listing</h2>
+        </div>
+        <button type="button" data-close-modal="report-modal" class="flex h-9 w-9 items-center justify-center rounded-xl border border-sage-200 hover:bg-sage-100" aria-label="Close report modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <p id="report-target-name" class="mt-2 text-sm font-semibold text-forest-800"></p>
+      <form id="report-form" class="mt-4 space-y-4">
+        <div>
+          <label for="report-reason" class="block text-sm font-semibold text-forest-900">Reason</label>
+          <select id="report-reason" class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950">
+            <option value="Food appears expired or unsafe">Food appears expired or unsafe</option>
+            <option value="Allergen details unclear or missing">Allergen details unclear or missing</option>
+            <option value="Food already picked up">Food already picked up</option>
+            <option value="Incorrect pickup location or window">Incorrect pickup location or window</option>
+            <option value="Other concern">Other concern</option>
+          </select>
+        </div>
+        <div>
+          <label for="report-details" class="block text-sm font-semibold text-forest-900">Details <span class="text-xs font-normal text-sage-500">(optional)</span></label>
+          <textarea id="report-details" rows="3" placeholder="Add context for this demo report…" class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950"></textarea>
+        </div>
+        <p class="text-xs text-sage-500">Demo reports are saved only in this browser's localStorage.</p>
+        <div class="flex justify-end gap-2.5">
+          <button type="button" data-close-modal="report-modal" class="rounded-xl border border-sage-200 px-4 py-2 text-sm font-semibold text-forest-900 hover:bg-sage-100">Cancel</button>
+          <button type="submit" class="rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800">Submit demo report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Visual Demo Sign In Modal -->
+  <div id="signin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="signin-modal-title">
+    <div class="w-full max-w-md rounded-3xl border border-sage-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-forest-700">Visual Demo Only</p>
+          <h2 id="signin-modal-title" class="mt-0.5 font-display text-2xl font-bold text-forest-950">Demo Sign In</h2>
+        </div>
+        <button type="button" data-close-modal="signin-modal" class="flex h-9 w-9 items-center justify-center rounded-xl border border-sage-200 hover:bg-sage-100" aria-label="Close sign in modal">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <p class="mt-2 rounded-xl bg-sage-50 p-3 text-xs text-forest-900/80">
+        No passwords or external authentication are used. Enter a display name to personalize this browser demo session.
+      </p>
+      <form id="signin-form" class="mt-4 space-y-4">
+        <div>
+          <label for="signin-name" class="block text-sm font-semibold text-forest-900">Display name</label>
+          <input id="signin-name" type="text" required placeholder="e.g., Priya Nair" class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950" />
+        </div>
+        <div>
+          <label for="signin-role" class="block text-sm font-semibold text-forest-900">Role</label>
+          <select id="signin-role" class="mt-1.5 w-full rounded-xl border border-sage-200 bg-cream-50 px-3.5 py-2.5 text-sm text-forest-950">
+            <option value="Donor">Donor (Cafe / Event / Cafeteria)</option>
+            <option value="Recipient">Recipient (Neighbor / Family)</option>
+            <option value="NGO Volunteer">NGO Volunteer</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button id="btn-signout" type="button" class="hidden text-xs font-semibold text-red-700 underline underline-offset-2 hover:text-red-900">Sign out</button>
+          <div class="ml-auto flex gap-2.5">
+            <button type="button" data-close-modal="signin-modal" class="rounded-xl border border-sage-200 px-4 py-2 text-sm font-semibold text-forest-900 hover:bg-sage-100">Cancel</button>
+            <button type="submit" class="rounded-xl bg-forest-900 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-forest-800">Continue</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // Storage keys (browsing coordinates are NEVER persisted!)
+      // ============================================================
+      const STORAGE_KEYS = {
+        listings: 'shareplate_listings_v1',
+        reservations: 'shareplate_reservations_v1',
+        alerts: 'shareplate_alerts_v1',
+        reports: 'shareplate_reports_v1',
+        demoUser: 'shareplate_demo_user_v1'
+      };
+
+      // ============================================================
+      // Seeded fallback demo data (replaced/augmented with /api/ngos)
+      // ============================================================
+      const FALLBACK_DEMO_AREAS = [
+        { id: 'area-indiranagar', label: 'Indiranagar, Bengaluru', latitude: 12.9784, longitude: 77.6408 },
+        { id: 'area-koramangala', label: 'Koramangala, Bengaluru', latitude: 12.9345, longitude: 77.6265 },
+        { id: 'area-jayanagar', label: 'Jayanagar, Bengaluru', latitude: 12.9299, longitude: 77.5826 },
+        { id: 'area-mg-road', label: 'MG Road / Central, Bengaluru', latitude: 12.9756, longitude: 77.6066 },
+        { id: 'area-malleswaram', label: 'Malleswaram, Bengaluru', latitude: 13.0068, longitude: 77.5713 },
+        { id: 'area-hsr', label: 'HSR Layout, Bengaluru', latitude: 12.9121, longitude: 77.6446 },
+        { id: 'area-whitefield', label: 'Whitefield, Bengaluru', latitude: 12.9698, longitude: 77.7500 }
+      ];
+
+      const ILLUSTRATIONS = [
+        { id: 'meals-pulao', label: 'Pulao Bowl', category: 'Meals' },
+        { id: 'meals-biryani', label: 'Biryani Tray', category: 'Meals' },
+        { id: 'bakery-sourdough', label: 'Sourdough', category: 'Bakery' },
+        { id: 'bakery-croissant', label: 'Pastries', category: 'Bakery' },
+        { id: 'produce-box', label: 'Produce Box', category: 'Produce' },
+        { id: 'produce-greens', label: 'Fresh Greens', category: 'Produce' }
+      ];
+
+      // ============================================================
+      // Application State
+      // ============================================================
+      const state = {
+        ngos: [],
+        demoAreas: [...FALLBACK_DEMO_AREAS],
+        listings: [],
+        reservations: [],
+        alerts: [],
+        reports: [],
+        demoUser: null,
+        filters: {
+          search: '',
+          category: 'All'
+        },
+        // In-memory ONLY — never saved to localStorage
+        sessionBrowseCoords: null,
+        sessionBrowseLabel: '',
+        sessionBrowseIsDemo: false,
+        shareLocationCoords: null,
+        selectedRadarTargetId: '',
+        selectedRadarNgoId: '',
+        activeModalListingId: null,
+        selectedIllustration: 'meals-pulao',
+        previewMatchedNgos: [],
+        mainMatchedNgos: []
+      };
+
+      // ============================================================
+      // Helper Utilities
+      // ============================================================
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeReadStorage(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function isSafeUrl(url) {
+        if (!url) return false;
+        try {
+          const parsed = new URL(url.trim());
+          return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch {
+          return false;
+        }
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toLocalDateTimeInput(date) {
+        return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}T${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+      }
+
+      function offsetIsoFromHours(hoursOffset) {
+        const d = new Date(Date.now() + hoursOffset * 60 * 60 * 1000);
+        return d.toISOString();
+      }
+
+      function localInputToIsoWithOffset(localValue) {
+        if (!localValue || typeof localValue !== 'string') return '';
+        const d = new Date(localValue);
+        if (Number.isNaN(d.getTime())) return '';
+        const offsetMin = -d.getTimezoneOffset();
+        const sign = offsetMin >= 0 ? '+' : '-';
+        const absMin = Math.abs(offsetMin);
+        const hh = pad2(Math.floor(absMin / 60));
+        const mm = pad2(absMin % 60);
+        const base = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:00`;
+        return `${base}${sign}${hh}:${mm}`;
+      }
+
+      function formatDateTime(value) {
+        if (!value) return 'Not specified';
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return escapeHtml(value);
+        return new Intl.DateTimeFormat(undefined, {
+          day: 'numeric',
+          month: 'short',
+          hour: 'numeric',
+          minute: '2-digit'
+        }).format(d);
+      }
+
+      function formatWindow(start, end) {
+        if (!start || !end) return 'See pickup notes';
+        const s = new Date(start);
+        const e = new Date(end);
+        if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) {
+          return `${start} – ${end}`;
+        }
+        const sameDay =
+          s.getFullYear() === e.getFullYear() &&
+          s.getMonth() === e.getMonth() &&
+          s.getDate() === e.getDate();
+        if (sameDay) {
+          const dayPart = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' }).format(s);
+          const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+          return `${dayPart}, ${timeFmt.format(s)} – ${timeFmt.format(e)}`;
+        }
+        return `${formatDateTime(start)} – ${formatDateTime(end)}`;
+      }
+
+      function haversineKmClient(lat1, lon1, lat2, lon2) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+      }
+
+      function bearingDegClient(lat1, lon1, lat2, lon2) {
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const phi1 = toRad(lat1);
+        const phi2 = toRad(lat2);
+        const dL = toRad(lon2 - lon1);
+        const y = Math.sin(dL) * Math.cos(phi2);
+        const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dL);
+        return Math.round((((Math.atan2(y, x) * 180) / Math.PI) + 360) % 360 * 10) / 10;
+      }
+
+      function isListingExpired(listing) {
+        const exp = new Date(listing.foodExpiry);
+        return !Number.isNaN(exp.getTime()) && exp.getTime() <= Date.now();
+      }
+
+      function getListingStatus(listing) {
+        if (listing.status === 'Collected') return 'Collected';
+        if (isListingExpired(listing)) return 'Expired';
+        if (Number(listing.portionsRemaining) <= 0) return 'Fully Reserved';
+        return 'Available';
+      }
+
+      function countMatchedNgosNear(lat, lng, maxKm = 10) {
+        if (!state.ngos.length || !Number.isFinite(lat) || !Number.isFinite(lng)) return 0;
+        const within = state.ngos.filter((n) => haversineKmClient(lat, lng, n.latitude, n.longitude) <= maxKm).length;
+        return Math.max(within, Math.min(3, state.ngos.length));
+      }
+
+      // ============================================================
+      // Local SVG Food Illustrations
+      // ============================================================
+      function getIllustrationSvg(id, label) {
+        const safeLabel = escapeHtml(label || 'Food illustration');
+        const map = {
+          'meals-pulao': `
+            <svg viewBox="0 0 360 200" class="h-full w-full" role="img" aria-label="${safeLabel}">
+              <defs><linearGradient id="g-pulao" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E6EFE8"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient></defs>
+              <rect width="360" height="200" fill="url(#g-pulao)"/>
+              <circle cx="304" cy="40" r="28" fill="#FDE68A" opacity="0.65"/>
+              <rect y="152" width="360" height="48" fill="#D5E3D7" opacity="0.6"/>
+              <ellipse cx="180" cy="112" rx="88" ry="28" fill="#FBF7EE" stroke="#C9D9CC" stroke-width="3"/>
+              <path d="M96 112 C98 160 130 170 180 170 C230 170 262 160 264 112 Z" fill="#1B4332"/>
+              <ellipse cx="180" cy="110" rx="76" ry="22" fill="#FDE68A"/>
+              <circle cx="148" cy="106" r="10" fill="#D97706"/><circle cx="176" cy="99" r="11" fill="#40916C"/>
+              <circle cx="206" cy="106" r="10" fill="#B45309"/><circle cx="192" cy="115" r="7" fill="#2D6A4F"/>
+              <circle cx="162" cy="116" r="6" fill="#F59E0B"/><circle cx="222" cy="112" r="6" fill="#40916C"/>
+              <path d="M158 76 Q152 60 160 44" stroke="#6B8E76" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+              <path d="M184 72 Q178 54 186 38" stroke="#D97706" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+              <path d="M208 76 Q202 60 210 44" stroke="#6B8E76" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+            </svg>`,
+          'meals-biryani': `
+            <svg viewBox="0 0 360 200" class="h-full w-full" role="img" aria-label="${safeLabel}">
+              <defs><linearGradient id="g-bir" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#E5EDE6"/></linearGradient></defs>
+              <rect width="360" height="200" fill="url(#g-bir)"/>
+              <rect x="64" y="96" width="232" height="62" rx="16" fill="#2D6A4F"/>
+              <rect x="56" y="88" width="248" height="16" rx="8" fill="#1B4332"/>
+              <ellipse cx="180" cy="88" rx="96" ry="26" fill="#F59E0B"/>
+              <ellipse cx="180" cy="86" rx="84" ry="18" fill="#FDE68A"/>
+              <ellipse cx="152" cy="84" rx="14" ry="7" fill="#B45309"/>
+              <ellipse cx="192" cy="80" rx="12" ry="6" fill="#40916C"/>
+              <ellipse cx="216" cy="87" rx="13" ry="6" fill="#D97706"/>
+              <circle cx="174" cy="89" r="5" fill="#1B4332"/>
+              <circle cx="294" cy="144" r="22" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="294" cy="144" r="14" fill="#E6EFE8"/>
+              <path d="M168 50 Q162 36 170 24 M194 46 Q188 32 196 20" stroke="#B45309" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.65"/>
+            </svg>`,
+          'bakery-sourdough': `
+            <svg viewBox="0 0 360 200" class="h-full w-full" role="img" aria-label="${safeLabel}">
+              <defs><linearGradient id="g-bread" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FBF7EE"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient></defs>
+              <rect width="360" height="200" fill="url(#g-bread)"/>
+              <ellipse cx="180" cy="156" rx="128" ry="18" fill="#C9D9CC" opacity="0.7"/>
+              <ellipse cx="158" cy="118" rx="78" ry="44" fill="#B45309"/>
+              <ellipse cx="158" cy="110" rx="70" ry="36" fill="#D97706"/>
+              <ellipse cx="156" cy="102" rx="58" ry="26" fill="#F59E0B"/>
+              <path d="M122 92 L138 118 M152 84 L168 114 M182 90 L196 116" stroke="#FEF3C7" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="242" cy="134" rx="46" ry="26" fill="#92400E"/>
+              <ellipse cx="242" cy="128" rx="40" ry="20" fill="#D97706"/>
+              <path d="M222 122 L236 136 M246 118 L258 134" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="88" cy="54" r="18" fill="#E6EFE8"/>
+              <path d="M84 62 Q94 42 104 54" stroke="#2D6A4F" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>`,
+          'bakery-croissant': `
+            <svg viewBox="0 0 360 200" class="h-full w-full" role="img" aria-label="${safeLabel}">
+              <rect width="360" height="200" fill="#FEF3C7"/>
+              <circle cx="86" cy="52" r="40" fill="#FFFFFF" opacity="0.5"/>
+              <rect x="64" y="138" width="232" height="18" rx="9" fill="#1B4332"/>
+              <path d="M96 136 C100 84 156 66 180 96 C204 66 260 84 264 136 Z" fill="#D97706"/>
+              <path d="M116 132 C122 98 158 84 180 106 C202 84 238 98 244 132" stroke="#FEF3C7" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="180" cy="86" r="14" fill="#F59E0B"/>
+              <circle cx="118" cy="116" r="10" fill="#B45309"/>
+              <circle cx="242" cy="116" r="10" fill="#B45309"/>
+              <path d="M148 128 L156 96 M212 128 L204 96" stroke="#92400E" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+            </svg>`,
+          'produce-box': `
+            <svg viewBox="0 0 360 200" class="h-full w-full" role="img" aria-label="${safeLabel}">
+              <rect width="360" height="200" fill="#E6EFE8"/>
+              <circle cx="284" cy="48" r="30" fill="#FDE68A" opacity="0.75"/>
+              <circle cx="136" cy="96" r="28" fill="#D97706"/>
+              <circle cx="178" cy="84" r="30" fill="#2D6A4F"/>
+              <circle cx="222" cy="98" r="26" fill="#F59E0B"/>
+              <path d="M174 56 C168 38 192 34 194 52" fill="#40916C"/>
+              <path d="M126 70 C118 52 146 48 144 68" fill="#1B4332"/>
+              <rect x="88" y="108" width="184" height="66" rx="10" fill="#92400E"/>
+              <rect x="88" y="128" width="184" height="8" fill="#B45309"/>
+              <rect x="88" y="150" width="184" height="8" fill="#B45309"/>
+              <rect x="148" y="132" width="64" height="22" rx="6" fill="#FBF7EE"/>
+              <text x="180" y="147" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#1B4332">FRESH</text>
+            </svg>`,
+          'produce-greens': `
+            <svg viewBox="0 0 360 200" class="h-full w-full" role="img" aria-label="${safeLabel}">
+              <defs><linearGradient id="g-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2F7F3"/><stop offset="100%" stop-color="#C9D9CC"/></linearGradient></defs>
+              <rect width="360" height="200" fill="url(#g-gr)"/>
+              <ellipse cx="180" cy="146" rx="116" ry="26" fill="#FFFFFF" opacity="0.75"/>
+              <path d="M178 144 C132 132 108 88 134 52 C164 62 182 96 178 144 Z" fill="#2D6A4F"/>
+              <path d="M180 144 C226 132 252 88 226 52 C196 62 178 96 180 144 Z" fill="#40916C"/>
+              <path d="M180 144 C162 100 162 62 180 34 C198 62 198 100 180 144 Z" fill="#1B4332"/>
+              <circle cx="118" cy="134" r="20" fill="#F59E0B"/>
+              <circle cx="242" cy="134" r="20" fill="#D97706"/>
+              <circle cx="112" cy="128" r="5" fill="#FEF3C7" opacity="0.7"/>
+              <circle cx="236" cy="128" r="5" fill="#FEF3C7" opacity="0.7"/>
+            </svg>`
+        };
+        return map[id] || map['meals-pulao'];
+      }
+
+      // ============================================================
+      // Seeded Sample Listings & Alerts
+      // ============================================================
+      function createSeedListings() {
+        return [
+          {
+            id: 'seed-pulao',
+            foodName: 'Vegetable Pulao & Raita Bowls',
+            donorName: 'Spice Garden Cafe',
+            description: 'Freshly cooked lunchtime surplus packed individually in compostable containers with mint raita.',
+            category: 'Meals',
+            portionsTotal: 20,
+            portionsRemaining: 14,
+            pickupArea: '100 Feet Road, Indiranagar (Side Pickup Desk)',
+            pickupStart: offsetIsoFromHours(0.5),
+            pickupEnd: offsetIsoFromHours(3),
+            foodExpiry: offsetIsoFromHours(6),
+            allergens: 'Dairy (curd/ghee), trace cashews',
+            storageInstructions: 'Keep warm above 60°C or refrigerate within 2 hours.',
+            photoUrl: '',
+            illustration: 'meals-pulao',
+            latitude: 12.9784,
+            longitude: 77.6408,
+            status: 'Available',
+            createdAt: offsetIsoFromHours(-1)
+          },
+          {
+            id: 'seed-sourdough',
+            foodName: 'Artisan Sourdough & Multigrain Loaves',
+            donorName: 'Oven & Ember Bakery',
+            description: 'Unsold morning bake loaves wrapped in kraft paper bags — crusty outside, soft inside.',
+            category: 'Bakery',
+            portionsTotal: 16,
+            portionsRemaining: 11,
+            pickupArea: '80 Feet Road, Koramangala 5th Block',
+            pickupStart: offsetIsoFromHours(1),
+            pickupEnd: offsetIsoFromHours(4),
+            foodExpiry: offsetIsoFromHours(18),
+            allergens: 'Gluten (wheat), sesame seeds',
+            storageInstructions: 'Store cool and dry in sealed paper or cloth bags.',
+            photoUrl: '',
+            illustration: 'bakery-sourdough',
+            latitude: 12.9345,
+            longitude: 77.6265,
+            status: 'Available',
+            createdAt: offsetIsoFromHours(-2)
+          },
+          {
+            id: 'seed-produce',
+            foodName: 'Farm-Fresh Seasonal Produce Crates',
+            donorName: 'Harvest Basket Co-op',
+            description: 'Surplus ripe tomatoes, bell peppers, bananas, and citrus sorted from today’s morning delivery.',
+            category: 'Produce',
+            portionsTotal: 25,
+            portionsRemaining: 18,
+            pickupArea: '11th Main, Jayanagar 4th Block',
+            pickupStart: offsetIsoFromHours(0.25),
+            pickupEnd: offsetIsoFromHours(5),
+            foodExpiry: offsetIsoFromHours(30),
+            allergens: 'None declared',
+            storageInstructions: 'Keep shaded; refrigerate leafy items after pickup.',
+            photoUrl: '',
+            illustration: 'produce-box',
+            latitude: 12.9299,
+            longitude: 77.5826,
+            status: 'Available',
+            createdAt: offsetIsoFromHours(-3)
+          },
+          {
+            id: 'seed-biryani',
+            foodName: 'Event Catering Paneer Biryani Trays',
+            donorName: 'TechPark Auditorium Kitchen',
+            description: 'Unopened insulated aluminum trays remaining from an afternoon workshop lunch.',
+            category: 'Meals',
+            portionsTotal: 30,
+            portionsRemaining: 22,
+            pickupArea: 'ITPL Main Road, Whitefield Campus Gate 2',
+            pickupStart: offsetIsoFromHours(0.5),
+            pickupEnd: offsetIsoFromHours(2.5),
+            foodExpiry: offsetIsoFromHours(4.5),
+            allergens: 'Dairy (paneer, ghee), nuts',
+            storageInstructions: 'Reheat thoroughly before serving.',
+            photoUrl: '',
+            illustration: 'meals-biryani',
+            latitude: 12.9698,
+            longitude: 77.7500,
+            status: 'Available',
+            createdAt: offsetIsoFromHours(-1.5)
+          },
+          {
+            id: 'seed-croissant',
+            foodName: 'Cinnamon Rolls & Butter Croissants',
+            donorName: 'MG Road Roastery & Bakehouse',
+            description: 'Boxed afternoon pastry assortment ready for immediate community sharing.',
+            category: 'Bakery',
+            portionsTotal: 18,
+            portionsRemaining: 0,
+            pickupArea: 'Church Street Corner, MG Road',
+            pickupStart: offsetIsoFromHours(-2),
+            pickupEnd: offsetIsoFromHours(-0.5),
+            foodExpiry: offsetIsoFromHours(8),
+            allergens: 'Wheat, dairy, eggs',
+            storageInstructions: 'Keep covered at room temperature.',
+            photoUrl: '',
+            illustration: 'bakery-croissant',
+            latitude: 12.9756,
+            longitude: 77.6066,
+            status: 'Collected',
+            createdAt: offsetIsoFromHours(-4)
+          },
+          {
+            id: 'seed-greens',
+            foodName: 'Morning Leafy Greens & Sweet Limes',
+            donorName: 'Malleswaram Market Collective',
+            description: 'Palak, coriander bundles, and sweet lime bags — ideal for soup kitchens and families.',
+            category: 'Produce',
+            portionsTotal: 15,
+            portionsRemaining: 9,
+            pickupArea: '8th Cross, Malleswaram',
+            pickupStart: offsetIsoFromHours(0),
+            pickupEnd: offsetIsoFromHours(6),
+            foodExpiry: offsetIsoFromHours(24),
+            allergens: 'None declared',
+            storageInstructions: 'Wash thoroughly before use; store cool.',
+            photoUrl: '',
+            illustration: 'produce-greens',
+            latitude: 13.0068,
+            longitude: 77.5713,
+            status: 'Available',
+            createdAt: offsetIsoFromHours(-2.5)
+          },
+          {
+            id: 'seed-expired-demo',
+            foodName: 'Breakfast Idli & Sambar Boxes (Past Expiry)',
+            donorName: 'Corner Tiffin House',
+            description: 'Intentional expired sample listing to demonstrate SharePlate’s safety lock preventing reservation.',
+            category: 'Meals',
+            portionsTotal: 12,
+            portionsRemaining: 6,
+            pickupArea: '27th Main, HSR Layout Sector 2',
+            pickupStart: offsetIsoFromHours(-8),
+            pickupEnd: offsetIsoFromHours(-4),
+            foodExpiry: offsetIsoFromHours(-2),
+            allergens: 'Mustard seeds; prepared in facility handling gluten',
+            storageInstructions: 'Expired — do not consume or reserve.',
+            photoUrl: '',
+            illustration: 'meals-pulao',
+            latitude: 12.9121,
+            longitude: 77.6446,
+            status: 'Available',
+            createdAt: offsetIsoFromHours(-9)
+          }
+        ];
+      }
+
+      function createSeedAlerts() {
+        return [
+          {
+            id: 'seed-alert-1',
+            ngoName: 'Indiranagar Harvest Collective',
+            distanceKm: 0.72,
+            foodName: 'Vegetable Pulao & Raita Bowls',
+            portions: 20,
+            pickupArea: '100 Feet Road, Indiranagar (Side Pickup Desk)',
+            pickupStart: offsetIsoFromHours(0.5),
+            pickupEnd: offsetIsoFromHours(3),
+            foodExpiry: offsetIsoFromHours(6),
+            createdAt: offsetIsoFromHours(-1),
+            read: false,
+            simulated: true
+          },
+          {
+            id: 'seed-alert-2',
+            ngoName: 'Koramangala Community Hearth',
+            distanceKm: 0.23,
+            foodName: 'Artisan Sourdough & Multigrain Loaves',
+            portions: 16,
+            pickupArea: '80 Feet Road, Koramangala 5th Block',
+            pickupStart: offsetIsoFromHours(1),
+            pickupEnd: offsetIsoFromHours(4),
+            foodExpiry: offsetIsoFromHours(18),
+            createdAt: offsetIsoFromHours(-2),
+            read: true,
+            simulated: true
+          }
+        ];
+      }
+
+      function loadStateFromStorage() {
+        const storedListings = safeReadStorage(STORAGE_KEYS.listings, null);
+        state.listings = Array.isArray(storedListings) && storedListings.length ? storedListings : createSeedListings();
+        if (!storedListings) safeWriteStorage(STORAGE_KEYS.listings, state.listings);
+
+        const storedReservations = safeReadStorage(STORAGE_KEYS.reservations, null);
+        state.reservations = Array.isArray(storedReservations) ? storedReservations : [];
+
+        const storedAlerts = safeReadStorage(STORAGE_KEYS.alerts, null);
+        state.alerts = Array.isArray(storedAlerts) ? storedAlerts : createSeedAlerts();
+        if (!storedAlerts) safeWriteStorage(STORAGE_KEYS.alerts, state.alerts);
+
+        const storedReports = safeReadStorage(STORAGE_KEYS.reports, null);
+        state.reports = Array.isArray(storedReports) ? storedReports : [];
+
+        state.demoUser = safeReadStorage(STORAGE_KEYS.demoUser, null);
+      }
+
+      function persistAll() {
+        safeWriteStorage(STORAGE_KEYS.listings, state.listings);
+        safeWriteStorage(STORAGE_KEYS.reservations, state.reservations);
+        safeWriteStorage(STORAGE_KEYS.alerts, state.alerts);
+        safeWriteStorage(STORAGE_KEYS.reports, state.reports);
+      }
+
+      // ============================================================
+      // Toast Notifications
+      // ============================================================
+      function showToast(title, message, variant = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const palette =
+          variant === 'error'
+            ? 'border-red-200 bg-red-50 text-red-950'
+            : variant === 'warning'
+              ? 'border-amberwarm-200 bg-amberwarm-50 text-amberwarm-900'
+              : 'border-forest-700/25 bg-forest-900 text-cream-50';
+        toast.className = `toast-enter pointer-events-auto rounded-2xl border p-4 shadow-lg ${palette}`;
+        toast.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold">${escapeHtml(title)}</p>
+              <p class="mt-0.5 text-xs opacity-90">${escapeHtml(message)}</p>
+            </div>
+            <button type="button" class="rounded-lg p-1 opacity-75 hover:opacity-100" aria-label="Dismiss notification">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        `;
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        container.appendChild(toast);
+        setTimeout(() => {
+          if (toast.isConnected) toast.remove();
+        }, 6000);
+      }
+
+      // ============================================================
+      // API Calls (same-origin /api/*)
+      // ============================================================
+      async function fetchNgoDirectory() {
+        try {
+          const res = await fetch('/api/ngos');
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (Array.isArray(data.ngos)) state.ngos = data.ngos;
+          if (Array.isArray(data.demoAreas) && data.demoAreas.length) state.demoAreas = data.demoAreas;
+        } catch (err) {
+          console.warn('Could not load /api/ngos:', err);
+          showToast(
+            'API unreachable',
+            'Ensure the Node.js backend is running on port 3001 to match nearby NGOs.',
+            'warning'
+          );
+        }
+      }
+
+      async function requestMatchNgos(latitude, longitude) {
+        const res = await fetch('/api/location/match-ngos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ latitude, longitude })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Could not match NGOs for these coordinates.');
+        }
+        return data;
+      }
+
+      // ============================================================
+      // Populate Demo Area Dropdowns & Illustration Picker
+      // ============================================================
+      function populateDemoAreaSelects() {
+        const optionsHtml = state.demoAreas
+          .map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.label)}</option>`)
+          .join('');
+        document.getElementById('find-demo-area').innerHTML = `<option value="">Demo area fallback…</option>${optionsHtml}`;
+        document.getElementById('share-demo-area').innerHTML = `<option value="">Choose a demo Bengaluru neighborhood…</option>${optionsHtml}`;
+      }
+
+      function renderIllustrationPicker() {
+        const container = document.getElementById('illustration-picker');
+        container.innerHTML = ILLUSTRATIONS.map((item) => {
+          const active = state.selectedIllustration === item.id;
+          return `
+            <button
+              type="button"
+              data-illustration="${escapeHtml(item.id)}"
+              role="radio"
+              aria-checked="${active ? 'true' : 'false'}"
+              class="group overflow-hidden rounded-xl border-2 text-left transition ${
+                active ? 'border-forest-900 ring-2 ring-amberwarm-500/40' : 'border-sage-200 hover:border-forest-600'
+              }"
+            >
+              <div class="aspect-[16/10] w-full overflow-hidden">${getIllustrationSvg(item.id, item.label)}</div>
+              <span class="block truncate px-1.5 py-1 text-center text-[10px] font-semibold ${
+                active ? 'bg-forest-900 text-cream-50' : 'bg-cream-50 text-forest-900'
+              }">${escapeHtml(item.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('button[data-illustration]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedIllustration = btn.dataset.illustration;
+            renderIllustrationPicker();
+          });
+        });
+      }
+
+      // ============================================================
+      // Location Helpers (Never auto-requested on page load!)
+      // ============================================================
+      function setLocationStatus(elementId, tone, message) {
+        const el = document.getElementById(elementId);
+        const styles = {
+          success: 'border-forest-700/30 bg-forest-50 text-forest-900',
+          warning: 'border-amberwarm-200 bg-amberwarm-50 text-amberwarm-800',
+          error: 'border-red-200 bg-red-50 text-red-900',
+          info: 'border-sage-200 bg-white text-forest-800'
+        };
+        el.className = `mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-xs font-medium sm:text-sm ${styles[tone] || styles.info}`;
+        el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        el.classList.remove('hidden');
+      }
+
+      function requestBrowserLocation({ target }) {
+        const statusId = target === 'share' ? 'share-location-status' : 'find-location-status';
+        if (!('geolocation' in navigator)) {
+          setLocationStatus(
+            statusId,
+            'warning',
+            'Location unavailable in this browser. Please select a seeded demo pickup area below.'
+          );
+          return;
+        }
+
+        setLocationStatus(statusId, 'info', 'Requesting your current location from the browser…');
+
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const lat = Number(pos.coords.latitude.toFixed(5));
+            const lng = Number(pos.coords.longitude.toFixed(5));
+
+            try {
+              const matched = await requestMatchNgos(lat, lng);
+              if (target === 'find') {
+                // Keep in memory ONLY — never persist browsing coordinates!
+                state.sessionBrowseCoords = { latitude: lat, longitude: lng };
+                state.sessionBrowseLabel = 'Current session location';
+                state.sessionBrowseIsDemo = false;
+                document.getElementById('find-demo-area').value = '';
+                state.selectedRadarTargetId = '__session__';
+                setLocationStatus(
+                  statusId,
+                  'success',
+                  `Location detected (${lat}, ${lng}) — sorted nearby listings by distance. Nearest NGO: ${matched.ngos[0]?.name} (${matched.ngos[0]?.distanceKm} km). Coordinates stay in memory only.`
+                );
+                renderListings();
+                populateRadarTargetSelect();
+                updateMainRadar();
+              } else {
+                state.shareLocationCoords = { latitude: lat, longitude: lng };
+                document.getElementById('field-latitude').value = String(lat);
+                document.getElementById('field-longitude').value = String(lng);
+                document.getElementById('field-confirmCoords').checked = false;
+                document.getElementById('share-demo-area').value = '';
+                setLocationStatus(
+                  statusId,
+                  'success',
+                  `Location detected (${lat}, ${lng}). Enter your own pickup address label and confirm these coordinates below before submitting.`
+                );
+                updateSharePreview();
+              }
+            } catch (err) {
+              setLocationStatus(statusId, 'warning', `Location detected (${lat}, ${lng}), but NGO matching API returned: ${err.message}`);
+            }
+          },
+          (err) => {
+            if (err.code === err.PERMISSION_DENIED) {
+              setLocationStatus(
+                statusId,
+                'warning',
+                'Location permission denied. You can choose a seeded demo pickup area (Bengaluru neighborhoods) instead.'
+              );
+            } else {
+              setLocationStatus(
+                statusId,
+                'warning',
+                'Location unavailable right now. Please select a seeded demo pickup area or enter coordinates manually.'
+              );
+            }
+          },
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+        );
+      }
+
+      // ============================================================
+      // Render Listings Grid
+      // ============================================================
+      function renderListings() {
+        const grid = document.getElementById('listings-grid');
+        const countEl = document.getElementById('listings-count');
+        const searchTerm = state.filters.search.trim().toLowerCase();
+        const cat = state.filters.category;
+
+        let items = state.listings.filter((item) => {
+          const matchesCat = cat === 'All' || item.category === cat;
+          const matchesSearch =
+            !searchTerm ||
+            item.foodName.toLowerCase().includes(searchTerm) ||
+            item.donorName.toLowerCase().includes(searchTerm) ||
+            item.pickupArea.toLowerCase().includes(searchTerm);
+          return matchesCat && matchesSearch;
+        });
+
+        // Compute distance if browsing coords or demo area are active
+        if (state.sessionBrowseCoords) {
+          items = items
+            .map((item) => ({
+              ...item,
+              _distanceKm: haversineKmClient(
+                state.sessionBrowseCoords.latitude,
+                state.sessionBrowseCoords.longitude,
+                Number(item.latitude),
+                Number(item.longitude)
+              )
+            }))
+            .sort((a, b) => a._distanceKm - b._distanceKm);
+        } else {
+          items = items.map((item) => ({ ...item, _distanceKm: null }));
+        }
+
+        countEl.textContent = `${items.length} listing${items.length === 1 ? '' : 's'}${state.sessionBrowseCoords ? ' · sorted nearest' : ''}`;
+
+        if (!items.length) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-3xl border border-dashed border-sage-300 bg-white/70 p-10 text-center">
+              <p class="font-display text-xl font-bold text-forest-900">No matching listings found</p>
+              <p class="mt-1 text-sm text-sage-500">Try clearing your search or switching category filters, or share extra food below.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = items.map((item) => {
+          const status = getListingStatus(item);
+          const isExpired = status === 'Expired';
+          const isCollected = status === 'Collected';
+          const isFull = status === 'Fully Reserved';
+          const canReserve = status === 'Available';
+          const matchedCount = countMatchedNgosNear(Number(item.latitude), Number(item.longitude));
+          const pct = item.portionsTotal > 0 ? Math.max(0, Math.min(100, Math.round((item.portionsRemaining / item.portionsTotal) * 100))) : 0;
+
+          const statusBadge =
+            status === 'Expired'
+              ? '<span class="rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">Expired</span>'
+              : status === 'Collected'
+                ? '<span class="rounded-full bg-forest-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-cream-50 shadow-sm">Collected</span>'
+                : status === 'Fully Reserved'
+                  ? '<span class="rounded-full bg-sage-500 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">Full</span>'
+                  : '<span class="rounded-full bg-forest-700 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">Available</span>';
+
+          const catBadgeColor =
+            item.category === 'Bakery'
+              ? 'bg-amberwarm-100 text-amberwarm-800'
+              : item.category === 'Produce'
+                ? 'bg-forest-100 text-forest-900'
+                : 'bg-sage-100 text-forest-900';
+
+          const hasPhoto = isSafeUrl(item.photoUrl);
+          const mediaHtml = hasPhoto
+            ? `<img src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.foodName)}" class="h-full w-full object-cover" loading="lazy" data-fallback-ill="${escapeHtml(item.illustration || 'meals-pulao')}" />`
+            : getIllustrationSvg(item.illustration || 'meals-pulao', item.foodName);
+
+          return `
+            <article class="flex h-full flex-col overflow-hidden rounded-3xl border bg-white shadow-card transition ${
+              isExpired ? 'border-red-200 opacity-90' : isCollected ? 'border-sage-200 opacity-90' : 'border-sage-200 hover:-translate-y-0.5 hover:shadow-hover'
+            }">
+              <div class="relative aspect-[16/9] w-full overflow-hidden bg-cream-100">
+                ${mediaHtml}
+                <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm ${catBadgeColor}">${escapeHtml(item.category)}</span>
+                  ${statusBadge}
+                </div>
+                ${
+                  item._distanceKm !== null
+                    ? `<span class="absolute bottom-3 right-3 rounded-full bg-forest-950/90 px-2.5 py-1 text-[11px] font-bold text-amberwarm-200 shadow-sm">${item._distanceKm} km away</span>`
+                    : ''
+                }
+              </div>
+
+              <div class="flex flex-1 flex-col p-5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-display text-lg font-bold leading-snug text-forest-950">${escapeHtml(item.foodName)}</h3>
+                    <p class="mt-0.5 text-xs font-semibold text-forest-700">By ${escapeHtml(item.donorName)}</p>
+                  </div>
+                  <span class="shrink-0 rounded-xl bg-sage-50 px-2.5 py-1 text-center text-[11px] font-bold text-forest-900" title="Matched NGOs nearby">
+                    ${matchedCount} NGOs
+                  </span>
+                </div>
+
+                <p class="mt-2.5 line-clamp-2 text-xs leading-relaxed text-forest-900/75">${escapeHtml(item.description)}</p>
+
+                <!-- Portions bar -->
+                <div class="mt-4">
+                  <div class="flex items-center justify-between text-xs font-semibold">
+                    <span class="text-forest-900">${escapeHtml(item.portionsRemaining)} of ${escapeHtml(item.portionsTotal)} portions left</span>
+                    <span class="text-sage-500">${pct}%</span>
+                  </div>
+                  <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-sage-100">
+                    <div class="h-full rounded-full ${isExpired ? 'bg-red-400' : isCollected ? 'bg-sage-500' : 'bg-forest-700'}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+
+                <!-- Details -->
+                <dl class="mt-4 space-y-2 rounded-2xl bg-cream-50 p-3 text-xs">
+                  <div class="flex items-start gap-2">
+                    <dt class="sr-only">Pickup address</dt>
+                    <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <dd class="text-forest-900">${escapeHtml(item.pickupArea)}</dd>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <dt class="sr-only">Pickup window</dt>
+                    <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <dd class="text-forest-900"><strong>Pickup:</strong> ${escapeHtml(formatWindow(item.pickupStart, item.pickupEnd))}</dd>
+                  </div>
+                  <div class="flex items-start gap-2 rounded-xl px-2 py-1.5 ${isExpired ? 'bg-red-100 text-red-900' : 'bg-amberwarm-100/80 text-amberwarm-900'}">
+                    <dt class="sr-only">Food expiry date and time</dt>
+                    <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <dd><strong>Food expiry:</strong> ${escapeHtml(formatDateTime(item.foodExpiry))}${isExpired ? ' (Past expiry)' : ''}</dd>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <dt class="font-semibold text-forest-900 shrink-0">Allergens:</dt>
+                    <dd class="text-forest-900/80">${escapeHtml(item.allergens)}</dd>
+                  </div>
+                  ${
+                    item.storageInstructions
+                      ? `<div class="flex items-start gap-2"><dt class="font-semibold text-forest-900 shrink-0">Storage:</dt><dd class="text-forest-900/80">${escapeHtml(item.storageInstructions)}</dd></div>`
+                      : ''
+                  }
+                </dl>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 grid grid-cols-2 gap-2 pt-1">
+                  <button
+                    type="button"
+                    data-action="reserve"
+                    data-id="${escapeHtml(item.id)}"
+                    ${canReserve ? '' : 'disabled'}
+                    class="rounded-xl px-3 py-2.5 text-xs font-bold transition ${
+                      canReserve
+                        ? 'bg-forest-900 text-cream-50 hover:bg-forest-800'
+                        : 'cursor-not-allowed bg-sage-100 text-sage-500'
+                    }"
+                  >
+                    ${isExpired ? 'Expired' : isCollected ? 'Collected' : isFull ? 'Fully Reserved' : 'Reserve'}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-action="view-ngos"
+                    data-id="${escapeHtml(item.id)}"
+                    class="rounded-xl border border-forest-800/20 bg-forest-50 px-3 py-2.5 text-xs font-bold text-forest-900 transition hover:bg-sage-100"
+                  >
+                    View nearby NGOs
+                  </button>
+
+                  <button
+                    type="button"
+                    data-action="collect"
+                    data-id="${escapeHtml(item.id)}"
+                    ${isCollected ? 'disabled' : ''}
+                    class="rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                      isCollected
+                        ? 'cursor-not-allowed border-sage-200 bg-sage-50 text-sage-500'
+                        : 'border-sage-200 bg-white text-forest-800 hover:border-forest-600 hover:bg-forest-50'
+                    }"
+                  >
+                    ${isCollected ? 'Marked collected' : 'Mark as collected'}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-action="report"
+                    data-id="${escapeHtml(item.id)}"
+                    class="rounded-xl border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-50"
+                  >
+                    Report
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach image error fallback to SVG illustration
+        grid.querySelectorAll('img[data-fallback-ill]').forEach((img) => {
+          img.addEventListener('error', () => {
+            const wrapper = img.parentElement;
+            if (wrapper) {
+              const svgWrap = document.createElement('div');
+              svgWrap.className = 'h-full w-full';
+              svgWrap.innerHTML = getIllustrationSvg(img.dataset.fallbackIll, img.alt);
+              img.replaceWith(svgWrap.firstElementChild);
+            }
+          });
+        });
+
+        // Attach action handlers
+        grid.querySelectorAll('button[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const action = btn.dataset.action;
+            if (action === 'reserve') openReserveModal(id);
+            if (action === 'report') openReportModal(id);
+            if (action === 'collect') markListingCollected(id);
+            if (action === 'view-ngos') focusRadarOnListing(id);
+          });
+        });
+      }
+
+      // ============================================================
+      // Reservations Logic & Render
+      // ============================================================
+      function openReserveModal(listingId) {
+        const listing = state.listings.find((l) => l.id === listingId);
+        if (!listing) return;
+        const status = getListingStatus(listing);
+        if (status !== 'Available') {
+          showToast('Cannot reserve', `This listing is currently ${status.toLowerCase()}.`, 'warning');
+          return;
+        }
+        state.activeModalListingId = listingId;
+        document.getElementById('reserve-modal-details').innerHTML = `
+          <p class="font-display text-lg font-bold text-forest-950">${escapeHtml(listing.foodName)}</p>
+          <p class="text-xs font-semibold text-forest-700">By ${escapeHtml(listing.donorName)}</p>
+          <div class="mt-2.5 space-y-1 text-xs">
+            <p><strong>Pickup area:</strong> ${escapeHtml(listing.pickupArea)}</p>
+            <p><strong>Pickup window:</strong> ${escapeHtml(formatWindow(listing.pickupStart, listing.pickupEnd))}</p>
+            <p class="font-semibold text-amberwarm-800"><strong>Food expiry:</strong> ${escapeHtml(formatDateTime(listing.foodExpiry))}</p>
+            <p><strong>Allergens:</strong> ${escapeHtml(listing.allergens)}</p>
+          </div>
+        `;
+        const input = document.getElementById('reserve-portions');
+        input.max = String(listing.portionsRemaining);
+        input.value = '1';
+        document.getElementById('reserve-max-hint').textContent = `Max ${listing.portionsRemaining} available`;
+        document.getElementById('reserve-recipient').value = state.demoUser?.name || '';
+        document.getElementById('err-reserve-portions').classList.add('hidden');
+        openModal('reserve-modal');
+      }
+
+      function renderReservations() {
+        const list = document.getElementById('reservations-list');
+        const summary = document.getElementById('reservations-summary');
+        summary.textContent = `${state.reservations.length} reservation${state.reservations.length === 1 ? '' : 's'}`;
+
+        if (!state.reservations.length) {
+          list.innerHTML = `
+            <div class="col-span-full rounded-3xl border border-dashed border-sage-300 bg-white/80 p-8 text-center">
+              <p class="font-display text-lg font-bold text-forest-900">No reservations yet</p>
+              <p class="mt-1 text-xs text-sage-500 sm:text-sm">Choose an available listing in Find Food and click Reserve to hold portions.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = state.reservations.map((r) => {
+          const listing = state.listings.find((l) => l.id === r.listingId);
+          const expired = listing ? isListingExpired(listing) : new Date(r.foodExpiry).getTime() <= Date.now();
+          const effectiveStatus = r.status === 'Collected' ? 'Collected' : expired ? 'Expired' : r.status;
+          const badgeCls =
+            effectiveStatus === 'Collected'
+              ? 'bg-forest-900 text-cream-50'
+              : effectiveStatus === 'Expired'
+                ? 'bg-red-100 text-red-800'
+                : 'bg-amberwarm-100 text-amberwarm-800';
+          return `
+            <article class="rounded-3xl border border-sage-200 bg-white p-5 shadow-sm">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-forest-950">${escapeHtml(r.foodName)}</h3>
+                  <p class="text-xs font-semibold text-forest-700">${escapeHtml(r.portions)} portion${r.portions === 1 ? '' : 's'} &bull; ${escapeHtml(r.recipientName)}</p>
+                </div>
+                <span class="rounded-full px-3 py-1 text-[11px] font-bold ${badgeCls}">${escapeHtml(effectiveStatus)}</span>
+              </div>
+              <div class="mt-3 space-y-1 rounded-2xl bg-cream-50 p-3 text-xs text-forest-900">
+                <p><strong>Pickup:</strong> ${escapeHtml(r.pickupArea)}</p>
+                <p><strong>Window:</strong> ${escapeHtml(formatWindow(r.pickupStart, r.pickupEnd))}</p>
+                <p class="${expired ? 'font-bold text-red-700' : 'font-semibold text-amberwarm-800'}"><strong>Food expiry:</strong> ${escapeHtml(formatDateTime(r.foodExpiry))}</p>
+              </div>
+              <div class="mt-3 flex items-center justify-between text-xs">
+                <span class="text-sage-500">Reserved ${escapeHtml(formatDateTime(r.createdAt))}</span>
+                ${
+                  r.status !== 'Collected'
+                    ? `<button type="button" data-collect-res="${escapeHtml(r.id)}" class="rounded-xl border border-forest-800/20 bg-forest-50 px-3 py-1.5 font-semibold text-forest-900 hover:bg-sage-100">Mark collected</button>`
+                    : '<span class="font-semibold text-forest-700">Picked up</span>'
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('button[data-collect-res]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const resItem = state.reservations.find((r) => r.id === btn.dataset.collectRes);
+            if (!resItem) return;
+            resItem.status = 'Collected';
+            const listing = state.listings.find((l) => l.id === resItem.listingId);
+            if (listing && listing.portionsRemaining <= 0) {
+              listing.status = 'Collected';
+            }
+            persistAll();
+            renderAll();
+            showToast('Marked as collected', `${resItem.foodName} reservation updated.`);
+          });
+        });
+      }
+
+      function markListingCollected(listingId) {
+        const listing = state.listings.find((l) => l.id === listingId);
+        if (!listing || listing.status === 'Collected') return;
+        listing.status = 'Collected';
+        state.reservations.forEach((r) => {
+          if (r.listingId === listingId && r.status === 'Reserved') {
+            r.status = 'Collected';
+          }
+        });
+        persistAll();
+        renderAll();
+        showToast('Listing collected', `${listing.foodName} is now marked as collected.`);
+      }
+
+      // ============================================================
+      // Report Modal Logic
+      // ============================================================
+      function openReportModal(listingId) {
+        const listing = state.listings.find((l) => l.id === listingId);
+        if (!listing) return;
+        state.activeModalListingId = listingId;
+        document.getElementById('report-target-name').textContent = `Reporting: ${listing.foodName} (${listing.donorName})`;
+        document.getElementById('report-details').value = '';
+        openModal('report-modal');
+      }
+
+      // ============================================================
+      // Notification Drawer & Alerts
+      // ============================================================
+      function renderAlerts() {
+        const unread = state.alerts.filter((a) => !a.read).length;
+        const badge = document.getElementById('unread-badge');
+        badge.textContent = String(unread);
+        badge.classList.toggle('bg-amberwarm-600', unread > 0);
+        badge.classList.toggle('bg-sage-500', unread === 0);
+
+        document.getElementById('drawer-unread-summary').textContent = `${unread} unread alert${unread === 1 ? '' : 's'}`;
+        const list = document.getElementById('alerts-list');
+
+        if (!state.alerts.length) {
+          list.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-sage-300 bg-white p-6 text-center text-sm text-sage-500">
+              No simulated NGO alerts yet. Post a food listing to generate alerts for the 3 nearest NGOs.
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = state.alerts.map((a) => `
+          <article class="rounded-2xl border p-4 shadow-sm transition ${a.read ? 'border-sage-200 bg-white/80' : 'border-amberwarm-200 bg-amberwarm-50/70'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${a.read ? '' : '<span class="h-2.5 w-2.5 shrink-0 rounded-full bg-amberwarm-600" aria-label="Unread"></span>'}
+                <h3 class="text-sm font-bold text-forest-950">${escapeHtml(a.ngoName)}</h3>
+              </div>
+              <span class="shrink-0 rounded-full bg-forest-100 px-2 py-0.5 text-[10px] font-bold text-forest-900">${escapeHtml(a.distanceKm)} km</span>
+            </div>
+            <p class="mt-2 text-xs font-semibold text-forest-900">${escapeHtml(a.foodName)} &bull; ${escapeHtml(a.portions)} portions</p>
+            <div class="mt-1.5 space-y-1 text-[11px] text-forest-900/80">
+              <p><strong>Pickup:</strong> ${escapeHtml(a.pickupArea)}</p>
+              <p><strong>Window:</strong> ${escapeHtml(formatWindow(a.pickupStart, a.pickupEnd))}</p>
+              <p class="font-semibold text-amberwarm-800"><strong>Food expiry:</strong> ${escapeHtml(formatDateTime(a.foodExpiry))}</p>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-[11px]">
+              <span class="text-sage-500">Simulated in-app only</span>
+              ${
+                a.read
+                  ? '<span class="font-medium text-sage-500">Read</span>'
+                  : `<button type="button" data-mark-read="${escapeHtml(a.id)}" class="font-bold text-forest-800 underline underline-offset-2 hover:text-forest-950">Mark as read</button>`
+              }
+            </div>
+          </article>
+        `).join('');
+
+        list.querySelectorAll('button[data-mark-read]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const alert = state.alerts.find((a) => a.id === btn.dataset.markRead);
+            if (alert) {
+              alert.read = true;
+              persistAll();
+              renderAlerts();
+            }
+          });
+        });
+      }
+
+      // ============================================================
+      // Impact Dashboard
+      // ============================================================
+      function renderImpact() {
+        const totalPortionsShared = state.listings.reduce((acc, l) => acc + Number(l.portionsTotal || 0), 0);
+        const collectedCount = state.listings.filter((l) => l.status === 'Collected').length;
+        const uniqueDonors = new Set(state.listings.map((l) => l.donorName.trim().toLowerCase())).size;
+        const alertsCreated = state.alerts.length;
+        const totalReserved = state.reservations.reduce((acc, r) => acc + Number(r.portions || 0), 0);
+        const activeListings = state.listings.filter((l) => getListingStatus(l) === 'Available');
+        const portionsLeft = activeListings.reduce((acc, l) => acc + Number(l.portionsRemaining || 0), 0);
+
+        document.getElementById('stat-portions').textContent = String(totalPortionsShared);
+        document.getElementById('stat-collected').textContent = String(collectedCount);
+        document.getElementById('stat-donors').textContent = String(uniqueDonors);
+        document.getElementById('stat-alerts').textContent = String(alertsCreated);
+        document.getElementById('stat-reserved-inline').textContent = `${totalReserved} portions reserved in this browser`;
+        document.getElementById('reports-count-badge').textContent = `${state.reports.length} demo report${state.reports.length === 1 ? '' : 's'} saved`;
+
+        document.getElementById('hero-active-count').textContent = String(activeListings.length);
+        document.getElementById('hero-portions-count').textContent = String(portionsLeft);
+        document.getElementById('hero-ngo-count').textContent = String(state.ngos.length || 8);
+
+        const bars = document.getElementById('impact-bars');
+        const cats = ['Meals', 'Bakery', 'Produce'];
+        bars.innerHTML = cats.map((c) => {
+          const sum = state.listings.filter((l) => l.category === c).reduce((a, l) => a + Number(l.portionsTotal || 0), 0);
+          const pct = totalPortionsShared > 0 ? Math.round((sum / totalPortionsShared) * 100) : 0;
+          const barColor = c === 'Bakery' ? 'bg-amberwarm-500' : c === 'Produce' ? 'bg-forest-600' : 'bg-forest-900';
+          return `
+            <div class="rounded-2xl bg-cream-50 p-4">
+              <div class="flex items-center justify-between text-sm font-semibold text-forest-950">
+                <span>${c}</span>
+                <span>${sum} portions (${pct}%)</span>
+              </div>
+              <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-sage-200/70">
+                <div class="h-full rounded-full ${barColor} transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ============================================================
+      // Interactive SVG Proximity Radar (Main + Share Form Live Preview)
+      // ============================================================
+      function renderSchematicRadar(svgEl, origin, ngos, options = {}) {
+        const isDark = Boolean(options.dark);
+        const width = options.width || 600;
+        const height = options.height || 440;
+        const cx = width / 2;
+        const cy = height / 2;
+        const maxRadius = Math.min(cx, cy) - (options.compact ? 30 : 48);
+
+        if (!origin || !ngos.length) {
+          svgEl.innerHTML = `
+            <rect width="${width}" height="${height}" fill="${isDark ? '#0d241a' : '#F2F7F3'}" rx="16" />
+            <circle cx="${cx}" cy="${cy}" r="${maxRadius * 0.45}" fill="none" stroke="${isDark ? '#2d6a4f' : '#C9D9CC'}" stroke-dasharray="5 5" />
+            <circle cx="${cx}" cy="${cy}" r="${maxRadius * 0.9}" fill="none" stroke="${isDark ? '#2d6a4f' : '#C9D9CC'}" stroke-dasharray="5 5" />
+            <text x="${cx}" y="${cy}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="${isDark ? '#A3BEAA' : '#6B8E76'}">
+              Enter valid pickup coordinates to preview nearby NGOs
+            </text>
+          `;
+          return;
+        }
+
+        const distances = ngos.map((n) => n.distanceKm);
+        const rawMax = Math.max(...distances, 2);
+        const maxKm = rawMax <= 5 ? 5 : rawMax <= 10 ? 10 : rawMax <= 15 ? 15 : Math.ceil(rawMax / 5) * 5;
+        const rings = [0.33, 0.66, 1];
+
+        const ringColor = isDark ? '#265942' : '#C9D9CC';
+        const textMuted = isDark ? '#A3BEAA' : '#6B8E76';
+        const labelMain = isDark ? '#FBF7EE' : '#1B4332';
+
+        let markup = `
+          <rect width="${width}" height="${height}" fill="${isDark ? '#0d241a' : '#F2F7F3'}" rx="14" />
+          <line x1="${cx}" y1="${cy - maxRadius}" x2="${cx}" y2="${cy + maxRadius}" stroke="${ringColor}" stroke-width="1" opacity="0.55" />
+          <line x1="${cx - maxRadius}" y1="${cy}" x2="${cx + maxRadius}" y2="${cy}" stroke="${ringColor}" stroke-width="1" opacity="0.55" />
+        `;
+
+        // Concentric distance circles
+        rings.forEach((f) => {
+          const r = maxRadius * f;
+          const kmLabel = `${(maxKm * f).toFixed(maxKm < 10 ? 1 : 0)} km`;
+          markup += `
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringColor}" stroke-width="1.2" stroke-dasharray="${f === 1 ? '' : '4 5'}" />
+            <text x="${cx + 6}" y="${cy - r + 13}" font-family="system-ui,sans-serif" font-size="${options.compact ? 9 : 11}" font-weight="600" fill="${textMuted}">${kmLabel}</text>
+          `;
+        });
+
+        // Cardinal directions
+        if (!options.compact) {
+          markup += `
+            <text x="${cx}" y="${cy - maxRadius - 12}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="${textMuted}">N</text>
+            <text x="${cx}" y="${cy + maxRadius + 20}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="${textMuted}">S</text>
+            <text x="${cx + maxRadius + 16}" y="${cy + 4}" text-anchor="start" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="${textMuted}">E</text>
+            <text x="${cx - maxRadius - 16}" y="${cy + 4}" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="${textMuted}">W</text>
+          `;
+        }
+
+        const shownNgos = options.compact ? ngos.slice(0, 5) : ngos;
+
+        // Connecting lines first
+        shownNgos.forEach((ngo, idx) => {
+          const isTop3 = idx < 3;
+          const angleRad = ((ngo.bearingDeg ?? idx * 45) - 90) * (Math.PI / 180);
+          const distRatio = Math.max(0.14, Math.min(0.98, ngo.distanceKm / maxKm));
+          const x = cx + Math.cos(angleRad) * (maxRadius * distRatio);
+          const y = cy + Math.sin(angleRad) * (maxRadius * distRatio);
+          markup += `
+            <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"
+              stroke="${isTop3 ? '#F59E0B' : (isDark ? '#40916C' : '#A3BEAA')}"
+              stroke-width="${isTop3 ? (options.compact ? 1.8 : 2.2) : 1.2}"
+              stroke-dasharray="${isTop3 ? '' : '4 4'}"
+              opacity="${isTop3 ? '0.9' : '0.6'}" />
+          `;
+        });
+
+        // NGO nodes & labels
+        shownNgos.forEach((ngo, idx) => {
+          const isTop3 = idx < 3;
+          const isSelected = state.selectedRadarNgoId === ngo.id && !options.compact;
+          const angleRad = ((ngo.bearingDeg ?? idx * 45) - 90) * (Math.PI / 180);
+          const distRatio = Math.max(0.14, Math.min(0.98, ngo.distanceKm / maxKm));
+          const x = cx + Math.cos(angleRad) * (maxRadius * distRatio);
+          const y = cy + Math.sin(angleRad) * (maxRadius * distRatio);
+          const shortName = ngo.name.split(' ').slice(0, 2).join(' ');
+          const textAnchor = x >= cx ? 'start' : 'end';
+          const textOffset = x >= cx ? 11 : -11;
+
+          markup += `
+            <g class="${options.compact ? '' : 'cursor-pointer'}" ${options.compact ? '' : `tabindex="0" role="button" data-ngo-node="${escapeHtml(ngo.id)}" aria-label="${escapeHtml(ngo.name)}, ${ngo.distanceKm} kilometers away"`}>
+              ${isSelected ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="#F59E0B" opacity="0.28" />` : ''}
+              <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isTop3 ? (options.compact ? 5.5 : 8) : (options.compact ? 4 : 6)}"
+                fill="${isTop3 ? '#F59E0B' : (isDark ? '#A3BEAA' : '#2D6A4F')}"
+                stroke="${isDark ? '#0d241a' : '#FFFFFF'}" stroke-width="2" />
+              <text x="${(x + textOffset).toFixed(1)}" y="${(y - 1).toFixed(1)}" text-anchor="${textAnchor}"
+                font-family="system-ui,sans-serif" font-size="${options.compact ? 8.5 : 11}" font-weight="${isTop3 ? 700 : 600}" fill="${labelMain}">
+                ${escapeHtml(shortName)}
+              </text>
+              <text x="${(x + textOffset).toFixed(1)}" y="${(y + (options.compact ? 9 : 12)).toFixed(1)}" text-anchor="${textAnchor}"
+                font-family="system-ui,sans-serif" font-size="${options.compact ? 8 : 9.5}" font-weight="600" fill="${isTop3 ? (isDark ? '#FDE68A' : '#B45309') : textMuted}">
+                ${ngo.distanceKm} km
+              </text>
+            </g>
+          `;
+        });
+
+        // Center pickup pin
+        markup += `
+          <circle cx="${cx}" cy="${cy}" r="14" fill="#2D6A4F" class="radar-pulse" />
+          <circle cx="${cx}" cy="${cy}" r="${options.compact ? 8 : 11}" fill="#1B4332" stroke="#FBF7EE" stroke-width="2.5" />
+          <circle cx="${cx}" cy="${cy}" r="${options.compact ? 3 : 4}" fill="#FDE68A" />
+          <text x="${cx}" y="${cy + (options.compact ? 21 : 27)}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="${options.compact ? 8.5 : 10.5}" font-weight="700" fill="${labelMain}">
+            Pickup Point
+          </text>
+        `;
+
+        svgEl.innerHTML = markup;
+
+        if (!options.compact) {
+          svgEl.querySelectorAll('[data-ngo-node]').forEach((node) => {
+            const activate = (reRender = true) => {
+              state.selectedRadarNgoId = node.dataset.ngoNode;
+              const ngo = ngos.find((n) => n.id === state.selectedRadarNgoId);
+              if (ngo) {
+                document.getElementById('radar-selected-readout').innerHTML = `
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-white">${escapeHtml(ngo.name)} <span class="text-amberwarm-200">(${ngo.distanceKm} km)</span></p>
+                      <p class="text-xs text-sage-200">${escapeHtml(ngo.address)}</p>
+                    </div>
+                    <span class="rounded-lg bg-forest-800 px-2.5 py-1 text-[11px] font-semibold text-amberwarm-200">${escapeHtml(ngo.demoContact)}</span>
+                  </div>
+                `;
+                renderNgoDirectoryList(ngos);
+                if (reRender) {
+                  renderSchematicRadar(svgEl, origin, ngos, options);
+                }
+              }
+            };
+            node.addEventListener('click', () => activate(true));
+            node.addEventListener('mouseenter', () => activate(false));
+            node.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activate(true);
+              }
+            });
+          });
+        }
+
+        if (options.scaleLabelEl) {
+          options.scaleLabelEl.textContent = `Outer ring: ${maxKm} km · ${ngos.length} demo NGOs`;
+        }
+      }
+
+      function populateRadarTargetSelect() {
+        const select = document.getElementById('radar-target-select');
+        const options = [];
+        if (state.sessionBrowseCoords) {
+          options.push(`<option value="__session__">📍 ${escapeHtml(state.sessionBrowseLabel || 'Current session location')}</option>`);
+        }
+        state.listings.forEach((l) => {
+          options.push(`<option value="listing:${escapeHtml(l.id)}">🍽 ${escapeHtml(l.foodName)} (${escapeHtml(l.donorName)})</option>`);
+        });
+        state.demoAreas.forEach((a) => {
+          options.push(`<option value="area:${escapeHtml(a.id)}">🏘 Demo area: ${escapeHtml(a.label)}</option>`);
+        });
+        select.innerHTML = options.join('');
+
+        if (!state.selectedRadarTargetId && state.listings.length) {
+          state.selectedRadarTargetId = `listing:${state.listings[0].id}`;
+        }
+        const exists = Array.from(select.options).some((opt) => opt.value === state.selectedRadarTargetId);
+        if (exists) {
+          select.value = state.selectedRadarTargetId;
+        } else if (select.options.length) {
+          state.selectedRadarTargetId = select.options[0].value;
+          select.value = state.selectedRadarTargetId;
+        }
+      }
+
+      function resolveSelectedRadarOrigin() {
+        const target = state.selectedRadarTargetId;
+        if (target === '__session__' && state.sessionBrowseCoords) {
+          return { ...state.sessionBrowseCoords, label: state.sessionBrowseLabel || 'Current session location' };
+        }
+        if (target.startsWith('listing:')) {
+          const l = state.listings.find((x) => x.id === target.slice(8));
+          if (l) return { latitude: Number(l.latitude), longitude: Number(l.longitude), label: l.foodName };
+        }
+        if (target.startsWith('area:')) {
+          const a = state.demoAreas.find((x) => x.id === target.slice(5));
+          if (a) return { latitude: a.latitude, longitude: a.longitude, label: a.label };
+        }
+        if (state.demoAreas[0]) {
+          return { latitude: state.demoAreas[0].latitude, longitude: state.demoAreas[0].longitude, label: state.demoAreas[0].label };
+        }
+        return null;
+      }
+
+      function renderNgoDirectoryList(ngos) {
+        const listEl = document.getElementById('ngo-directory-list');
+        document.getElementById('ngo-dir-count').textContent = String(ngos.length);
+        listEl.innerHTML = ngos.map((ngo, idx) => {
+          const isTop3 = idx < 3;
+          const isSel = state.selectedRadarNgoId === ngo.id;
+          return `
+            <article class="rounded-2xl border p-3.5 transition ${
+              isSel ? 'border-amberwarm-500 bg-amberwarm-50 ring-2 ring-amberwarm-500/30' : 'border-sage-200 bg-cream-50/70 hover:border-forest-600'
+            }">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-forest-950">${escapeHtml(ngo.name)}</h4>
+                  <p class="text-[11px] font-medium text-sage-500">${escapeHtml(ngo.area)}</p>
+                </div>
+                <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  isTop3 ? 'bg-amberwarm-100 text-amberwarm-800' : 'bg-sage-100 text-forest-900'
+                }">${ngo.distanceKm} km</span>
+              </div>
+              <p class="mt-1.5 text-[11px] text-forest-900/80">${escapeHtml(ngo.address)}</p>
+              <p class="mt-1 text-[11px] font-medium text-forest-700">Coords: ${ngo.latitude}, ${ngo.longitude}</p>
+              <p class="mt-1 rounded-lg bg-white px-2 py-1 text-[10px] font-semibold text-sage-500">Demo contact: ${escapeHtml(ngo.demoContact)}</p>
+              <div class="mt-2 flex flex-wrap gap-1">
+                ${(ngo.focus || []).map((f) => `<span class="rounded-full bg-forest-100 px-2 py-0.5 text-[10px] font-semibold text-forest-900">${escapeHtml(f)}</span>`).join('')}
+                ${isTop3 ? '<span class="rounded-full bg-amberwarm-500 px-2 py-0.5 text-[10px] font-bold text-white">Top 3 Match</span>' : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function updateMainRadar() {
+        const origin = resolveSelectedRadarOrigin();
+        const svgEl = document.getElementById('main-radar-svg');
+        const scaleEl = document.getElementById('radar-scale-label');
+        if (!origin) return;
+
+        try {
+          const matched = await requestMatchNgos(origin.latitude, origin.longitude);
+          state.mainMatchedNgos = matched.ngos;
+        } catch {
+          // Graceful fallback using Haversine client helper if API temporarily unavailable
+          state.mainMatchedNgos = state.ngos
+            .map((n) => ({
+              ...n,
+              distanceKm: haversineKmClient(origin.latitude, origin.longitude, n.latitude, n.longitude),
+              bearingDeg: bearingDegClient(origin.latitude, origin.longitude, n.latitude, n.longitude)
+            }))
+            .sort((a, b) => a.distanceKm - b.distanceKm);
+        }
+
+        renderSchematicRadar(svgEl, origin, state.mainMatchedNgos, {
+          dark: true,
+          width: 600,
+          height: 440,
+          scaleLabelEl: scaleEl
+        });
+        renderNgoDirectoryList(state.mainMatchedNgos);
+      }
+
+      function focusRadarOnListing(listingId) {
+        state.selectedRadarTargetId = `listing:${listingId}`;
+        populateRadarTargetSelect();
+        updateMainRadar();
+        document.getElementById('nearby-ngos').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // ============================================================
+      // Share Form Live NGO Proximity Preview & Validation
+      // ============================================================
+      let previewTimer = null;
+      function updateSharePreview() {
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(async () => {
+          const latVal = Number(document.getElementById('field-latitude').value);
+          const lngVal = Number(document.getElementById('field-longitude').value);
+          const validCoords =
+            document.getElementById('field-latitude').value.trim() !== '' &&
+            document.getElementById('field-longitude').value.trim() !== '' &&
+            Number.isFinite(latVal) &&
+            Number.isFinite(lngVal) &&
+            latVal >= -90 &&
+            latVal <= 90 &&
+            lngVal >= -180 &&
+            lngVal <= 180;
+
+          const labelEl = document.getElementById('preview-origin-label');
+          const listEl = document.getElementById('preview-ngo-list');
+          const svgEl = document.getElementById('preview-radar-svg');
+
+          if (!validCoords) {
+            labelEl.textContent = 'Waiting for coords';
+            renderSchematicRadar(svgEl, null, [], { compact: true, width: 320, height: 230 });
+            listEl.innerHTML = '<p class="rounded-xl bg-cream-50 p-3 text-xs text-sage-500">Use your current location, select a demo area, or enter valid lat/lng to preview matched NGOs.</p>';
+            return;
+          }
+
+          labelEl.textContent = `${latVal.toFixed(3)}, ${lngVal.toFixed(3)}`;
+          let ngos = [];
+          try {
+            const matched = await requestMatchNgos(latVal, lngVal);
+            ngos = matched.ngos;
+          } catch {
+            ngos = state.ngos
+              .map((n) => ({
+                ...n,
+                distanceKm: haversineKmClient(latVal, lngVal, n.latitude, n.longitude),
+                bearingDeg: bearingDegClient(latVal, lngVal, n.latitude, n.longitude)
+              }))
+              .sort((a, b) => a.distanceKm - b.distanceKm);
+          }
+
+          state.previewMatchedNgos = ngos;
+          renderSchematicRadar(svgEl, { latitude: latVal, longitude: lngVal }, ngos, { compact: true, width: 320, height: 230 });
+          listEl.innerHTML = ngos.slice(0, 3).map((ngo, idx) => `
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-sage-200 bg-cream-50 px-3 py-2.5">
+              <div class="min-w-0">
+                <p class="truncate text-xs font-bold text-forest-950">${idx + 1}. ${escapeHtml(ngo.name)}</p>
+                <p class="truncate text-[11px] text-sage-500">${escapeHtml(ngo.area)}</p>
+              </div>
+              <span class="shrink-0 rounded-full bg-amberwarm-100 px-2.5 py-0.5 text-[11px] font-bold text-amberwarm-800">${ngo.distanceKm} km</span>
+            </div>
+          `).join('');
+        }, 160);
+      }
+
+      const VALIDATION_FIELD_IDS = [
+        'foodName',
+        'donorName',
+        'description',
+        'category',
+        'portions',
+        'photoUrl',
+        'pickupArea',
+        'pickupStart',
+        'pickupEnd',
+        'foodExpiry',
+        'allergens',
+        'latitude',
+        'longitude',
+        'confirmCoords'
+      ];
+
+      function clearFormErrors() {
+        document.getElementById('form-error-summary').classList.add('hidden');
+        VALIDATION_FIELD_IDS.forEach((field) => {
+          const errEl = document.getElementById(`err-${field}`);
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+          const inputEl = document.getElementById(`field-${field}`);
+          if (inputEl) inputEl.removeAttribute('aria-invalid');
+        });
+      }
+
+      function applyFieldErrors(fieldErrors) {
+        const entries = Object.entries(fieldErrors || {});
+        if (!entries.length) return;
+        entries.forEach(([field, message]) => {
+          const errEl = document.getElementById(`err-${field}`);
+          const inputEl = document.getElementById(`field-${field}`);
+          if (errEl) {
+            errEl.textContent = message;
+            errEl.classList.remove('hidden');
+          }
+          if (inputEl) {
+            inputEl.setAttribute('aria-invalid', 'true');
+          }
+        });
+        const summary = document.getElementById('form-error-summary');
+        summary.innerHTML = `<p class="font-bold">Please fix the following before posting:</p><ul class="mt-1 list-disc pl-5 text-xs">${entries.map(([, m]) => `<li>${escapeHtml(m)}</li>`).join('')}</ul>`;
+        summary.classList.remove('hidden');
+      }
+
+      function seedDefaultFormDates() {
+        const start = new Date(Date.now() + 30 * 60 * 1000);
+        const end = new Date(Date.now() + 3 * 60 * 60 * 1000);
+        const exp = new Date(Date.now() + 6 * 60 * 60 * 1000);
+        document.getElementById('field-pickupStart').value = toLocalDateTimeInput(start);
+        document.getElementById('field-pickupEnd').value = toLocalDateTimeInput(end);
+        document.getElementById('field-foodExpiry').value = toLocalDateTimeInput(exp);
+      }
+
+      function validateExpiryInline() {
+        const pickupEndVal = document.getElementById('field-pickupEnd').value;
+        const expiryVal = document.getElementById('field-foodExpiry').value;
+        const errEl = document.getElementById('err-foodExpiry');
+        const inputEl = document.getElementById('field-foodExpiry');
+
+        if (!expiryVal) {
+          errEl.textContent = 'Food expiry date and time is required.';
+          errEl.classList.remove('hidden');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        const expDate = new Date(expiryVal);
+        if (expDate.getTime() <= Date.now()) {
+          errEl.textContent = 'Food expiry date and time must be in the future.';
+          errEl.classList.remove('hidden');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        if (pickupEndVal && new Date(pickupEndVal).getTime() > expDate.getTime()) {
+          errEl.textContent = 'Food expiry must be at or after the pickup end time.';
+          errEl.classList.remove('hidden');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+        inputEl.removeAttribute('aria-invalid');
+      }
+
+      async function handleShareSubmit(e) {
+        e.preventDefault();
+        clearFormErrors();
+
+        const submitBtn = document.getElementById('btn-submit-listing');
+        const confirmCoords = document.getElementById('field-confirmCoords').checked;
+
+        const payload = {
+          foodName: document.getElementById('field-foodName').value.trim(),
+          donorName: document.getElementById('field-donorName').value.trim(),
+          description: document.getElementById('field-description').value.trim(),
+          category: document.getElementById('field-category').value,
+          portions: document.getElementById('field-portions').value,
+          photoUrl: document.getElementById('field-photoUrl').value.trim(),
+          illustration: state.selectedIllustration,
+          pickupArea: document.getElementById('field-pickupArea').value.trim(),
+          pickupStart: localInputToIsoWithOffset(document.getElementById('field-pickupStart').value),
+          pickupEnd: localInputToIsoWithOffset(document.getElementById('field-pickupEnd').value),
+          foodExpiry: localInputToIsoWithOffset(document.getElementById('field-foodExpiry').value),
+          allergens: document.getElementById('field-allergens').value.trim(),
+          storageInstructions: document.getElementById('field-storageInstructions').value.trim(),
+          latitude: document.getElementById('field-latitude').value.trim(),
+          longitude: document.getElementById('field-longitude').value.trim()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Validating…';
+
+        try {
+          const valRes = await fetch('/api/listings/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const valData = await valRes.json();
+          const combinedErrors = { ...(valData.fieldErrors || {}) };
+
+          if (!confirmCoords) {
+            combinedErrors.confirmCoords = 'Please confirm these coordinates represent the actual pickup location before submitting.';
+          }
+
+          if (!valRes.ok || !valData.valid || !confirmCoords) {
+            applyFieldErrors(combinedErrors);
+            const firstErrKey = Object.keys(combinedErrors)[0];
+            if (firstErrKey) {
+              const target = document.getElementById(`field-${firstErrKey}`);
+              if (target) target.focus();
+            }
+            return;
+          }
+
+          // Generate simulated NGO alerts via Node.js API
+          const alertRes = await fetch('/api/alerts/demo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const alertData = await alertRes.json();
+          if (!alertRes.ok || !alertData.valid) {
+            applyFieldErrors(alertData.fieldErrors || {});
+            showToast('Could not create demo alerts', alertData.error || 'Please review form fields.', 'error');
+            return;
+          }
+
+          const norm = valData.normalized;
+          const newListing = {
+            id: `listing-${Date.now()}`,
+            foodName: norm.foodName,
+            donorName: norm.donorName,
+            description: norm.description,
+            category: norm.category,
+            portionsTotal: norm.portions,
+            portionsRemaining: norm.portions,
+            pickupArea: norm.pickupArea,
+            pickupStart: norm.pickupStart,
+            pickupEnd: norm.pickupEnd,
+            foodExpiry: norm.foodExpiry,
+            allergens: norm.allergens,
+            storageInstructions: norm.storageInstructions,
+            photoUrl: norm.photoUrl,
+            illustration: norm.illustration || state.selectedIllustration,
+            latitude: norm.latitude,
+            longitude: norm.longitude,
+            status: 'Available',
+            createdAt: new Date().toISOString()
+          };
+
+          state.listings.unshift(newListing);
+          state.alerts = [...alertData.alerts, ...state.alerts];
+          state.selectedRadarTargetId = `listing:${newListing.id}`;
+          persistAll();
+
+          const matchedNames = alertData.matchedNgos.map((n) => `${n.name} (${n.distanceKm} km)`).join(', ');
+          showToast(
+            'Listing posted! Simulated NGO alerts created',
+            `Notified in-app only: ${matchedNames}.`,
+            'success'
+          );
+
+          // Reset form safely
+          document.getElementById('share-form').reset();
+          document.getElementById('field-portions').value = '15';
+          seedDefaultFormDates();
+          state.selectedIllustration = 'meals-pulao';
+          renderIllustrationPicker();
+          updateSharePreview();
+          renderAll();
+          document.getElementById('find-food').scrollIntoView({ behavior: 'smooth' });
+        } catch (err) {
+          showToast('Network error', 'Could not reach /api/listings/validate. Is the Node.js backend running?', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `
+            <svg class="h-4 w-4 text-amberwarm-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M22 2L11 13" /><path d="M22 2L15 22l-4-9-9-4 20-7z" />
+            </svg>
+            Post food listing
+          `;
+        }
+      }
+
+      // ============================================================
+      // Modals & Drawer Helpers
+      // ============================================================
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        const firstInput = el.querySelector('input, select, textarea, button');
+        if (firstInput) firstInput.focus();
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function openDrawer() {
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('notifications-drawer');
+        backdrop.classList.remove('hidden');
+        drawer.hidden = false;
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+        document.getElementById('btn-notifications').setAttribute('aria-expanded', 'true');
+        document.getElementById('btn-close-drawer').focus();
+      }
+
+      function closeDrawer() {
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('notifications-drawer');
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+        document.getElementById('btn-notifications').setAttribute('aria-expanded', 'false');
+        setTimeout(() => {
+          if (drawer.classList.contains('translate-x-full')) drawer.hidden = true;
+        }, 300);
+      }
+
+      function renderDemoUser() {
+        const label = document.getElementById('signin-label');
+        const signOutBtn = document.getElementById('btn-signout');
+        if (state.demoUser && state.demoUser.name) {
+          label.textContent = state.demoUser.name;
+          signOutBtn.classList.remove('hidden');
+        } else {
+          label.textContent = 'Sign In';
+          signOutBtn.classList.add('hidden');
+        }
+      }
+
+      function renderAll() {
+        renderListings();
+        renderReservations();
+        renderAlerts();
+        renderImpact();
+        renderDemoUser();
+        populateRadarTargetSelect();
+        updateMainRadar();
+      }
+
+      // ============================================================
+      // Bind Events & Initialize
+      // ============================================================
+      function bindEvents() {
+        // Mobile nav
+        const mobileBtn = document.getElementById('btn-mobile-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileNav.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Search & Category filter
+        document.getElementById('search-food').addEventListener('input', (e) => {
+          state.filters.search = e.target.value;
+          renderListings();
+        });
+        document.querySelectorAll('.category-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            state.filters.category = pill.dataset.category;
+            document.querySelectorAll('.category-pill').forEach((p) => {
+              const active = p.dataset.category === state.filters.category;
+              p.className = active
+                ? 'category-pill rounded-full bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 transition sm:text-sm'
+                : 'category-pill rounded-full border border-sage-200 bg-cream-50 px-4 py-2 text-xs font-semibold text-forest-900 transition hover:bg-sage-100 sm:text-sm';
+            });
+            renderListings();
+          });
+        });
+
+        // Location buttons
+        document.getElementById('btn-find-location').addEventListener('click', () => requestBrowserLocation({ target: 'find' }));
+        document.getElementById('btn-share-location').addEventListener('click', () => requestBrowserLocation({ target: 'share' }));
+
+        // Demo area fallbacks
+        document.getElementById('find-demo-area').addEventListener('change', async (e) => {
+          const area = state.demoAreas.find((a) => a.id === e.target.value);
+          if (!area) {
+            state.sessionBrowseCoords = null;
+            state.sessionBrowseLabel = '';
+            document.getElementById('find-location-status').classList.add('hidden');
+            renderListings();
+            populateRadarTargetSelect();
+            updateMainRadar();
+            return;
+          }
+          state.sessionBrowseCoords = { latitude: area.latitude, longitude: area.longitude };
+          state.sessionBrowseLabel = `Demo area: ${area.label}`;
+          state.sessionBrowseIsDemo = true;
+          state.selectedRadarTargetId = '__session__';
+          setLocationStatus('find-location-status', 'info', `Using seeded demo area: ${area.label} (${area.latitude}, ${area.longitude}). Listings sorted by distance.`);
+          renderListings();
+          populateRadarTargetSelect();
+          updateMainRadar();
+        });
+
+        document.getElementById('share-demo-area').addEventListener('change', (e) => {
+          const area = state.demoAreas.find((a) => a.id === e.target.value);
+          if (!area) return;
+          document.getElementById('field-latitude').value = String(area.latitude);
+          document.getElementById('field-longitude').value = String(area.longitude);
+          document.getElementById('field-confirmCoords').checked = false;
+          setLocationStatus(
+            'share-location-status',
+            'info',
+            `Demo coordinates selected for ${area.label}. Enter your pickup address label and confirm coordinates before posting.`
+          );
+          updateSharePreview();
+        });
+
+        // Live preview updates & inline expiry check
+        ['field-latitude', 'field-longitude'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateSharePreview);
+        });
+        ['field-pickupEnd', 'field-foodExpiry'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', validateExpiryInline);
+          document.getElementById(id).addEventListener('input', validateExpiryInline);
+        });
+        document.getElementById('field-category').addEventListener('change', (e) => {
+          const match = ILLUSTRATIONS.find((i) => i.category === e.target.value);
+          if (match) {
+            state.selectedIllustration = match.id;
+            renderIllustrationPicker();
+          }
+        });
+
+        // Share form submit
+        document.getElementById('share-form').addEventListener('submit', handleShareSubmit);
+
+        // Radar target switcher
+        document.getElementById('radar-target-select').addEventListener('change', (e) => {
+          state.selectedRadarTargetId = e.target.value;
+          state.selectedRadarNgoId = '';
+          updateMainRadar();
+        });
+
+        // Drawer events
+        document.getElementById('btn-notifications').addEventListener('click', openDrawer);
+        document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+        document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+        document.getElementById('btn-mark-all-read').addEventListener('click', () => {
+          state.alerts.forEach((a) => { a.read = true; });
+          persistAll();
+          renderAlerts();
+        });
+
+        // Close modal buttons
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+
+        // Keyboard Esc closes overlays
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeDrawer();
+            ['reserve-modal', 'report-modal', 'signin-modal'].forEach(closeModal);
+          }
+        });
+
+        // Reserve modal controls
+        document.getElementById('reserve-dec').addEventListener('click', () => {
+          const input = document.getElementById('reserve-portions');
+          input.value = String(Math.max(1, Number(input.value || 1) - 1));
+        });
+        document.getElementById('reserve-inc').addEventListener('click', () => {
+          const input = document.getElementById('reserve-portions');
+          const max = Number(input.max || 1);
+          input.value = String(Math.min(max, Number(input.value || 1) + 1));
+        });
+        document.getElementById('reserve-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const listing = state.listings.find((l) => l.id === state.activeModalListingId);
+          if (!listing) return;
+          const errEl = document.getElementById('err-reserve-portions');
+          const status = getListingStatus(listing);
+          if (status !== 'Available') {
+            errEl.textContent = `Cannot reserve: listing is ${status.toLowerCase()}.`;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const portions = Number(document.getElementById('reserve-portions').value);
+          if (!Number.isInteger(portions) || portions < 1 || portions > listing.portionsRemaining) {
+            errEl.textContent = `Enter a whole number between 1 and ${listing.portionsRemaining}.`;
+            errEl.classList.remove('hidden');
+            return;
+          }
+          listing.portionsRemaining -= portions;
+          const recipientName = document.getElementById('reserve-recipient').value.trim() || state.demoUser?.name || 'Community Member (Demo)';
+          state.reservations.unshift({
+            id: `res-${Date.now()}`,
+            listingId: listing.id,
+            foodName: listing.foodName,
+            donorName: listing.donorName,
+            portions,
+            recipientName,
+            pickupArea: listing.pickupArea,
+            pickupStart: listing.pickupStart,
+            pickupEnd: listing.pickupEnd,
+            foodExpiry: listing.foodExpiry,
+            status: 'Reserved',
+            createdAt: new Date().toISOString()
+          });
+          persistAll();
+          closeModal('reserve-modal');
+          renderAll();
+          showToast('Reservation confirmed', `${portions} portion${portions === 1 ? '' : 's'} of ${listing.foodName} reserved locally.`);
+        });
+
+        // Report modal submit
+        document.getElementById('report-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const listing = state.listings.find((l) => l.id === state.activeModalListingId);
+          if (!listing) return;
+          state.reports.unshift({
+            id: `rep-${Date.now()}`,
+            listingId: listing.id,
+            foodName: listing.foodName,
+            reason: document.getElementById('report-reason').value,
+            details: document.getElementById('report-details').value.trim(),
+            createdAt: new Date().toISOString()
+          });
+          persistAll();
+          closeModal('report-modal');
+          renderImpact();
+          showToast('Demo report saved', `Saved locally in this browser for ${listing.foodName}.`, 'warning');
+        });
+
+        // Visual Demo Sign In
+        document.getElementById('btn-signin').addEventListener('click', () => {
+          document.getElementById('signin-name').value = state.demoUser?.name || '';
+          document.getElementById('signin-role').value = state.demoUser?.role || 'Donor';
+          openModal('signin-modal');
+        });
+        document.getElementById('signin-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('signin-name').value.trim();
+          const role = document.getElementById('signin-role').value;
+          if (!name) return;
+          state.demoUser = { name, role };
+          safeWriteStorage(STORAGE_KEYS.demoUser, state.demoUser);
+          renderDemoUser();
+          closeModal('signin-modal');
+          showToast('Demo profile updated', `Signed in visually as ${name} (${role}).`);
+        });
+        document.getElementById('btn-signout').addEventListener('click', () => {
+          state.demoUser = null;
+          try { window.localStorage.removeItem(STORAGE_KEYS.demoUser); } catch {}
+          renderDemoUser();
+          closeModal('signin-modal');
+          showToast('Signed out', 'Visual demo profile cleared from localStorage.');
+        });
+
+        // Reset demo data
+        document.getElementById('btn-reset-demo').addEventListener('click', () => {
+          state.listings = createSeedListings();
+          state.reservations = [];
+          state.alerts = createSeedAlerts();
+          state.reports = [];
+          state.selectedRadarTargetId = `listing:${state.listings[0].id}`;
+          persistAll();
+          renderAll();
+          showToast('Demo data reset', 'Sample listings, alerts, and stats have been restored.');
+        });
+      }
+
+      async function init() {
+        loadStateFromStorage();
+        populateDemoAreaSelects();
+        renderIllustrationPicker();
+        seedDefaultFormDates();
+        bindEvents();
+        // Render immediately so sample listings display right away
+        renderAll();
+        updateSharePreview();
+        // Fetch fictional NGO directory & demo areas from Node.js API
+        await fetchNgoDirectory();
+        populateDemoAreaSelects();
+        renderAll();
+        updateSharePreview();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
