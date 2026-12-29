@@ -1,0 +1,15 @@
+{
+  "name": "shareplate-backend",
+  "version": "1.0.0",
+  "description": "Stateless Node.js API for SharePlate food-sharing platform",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test api.test.js"
+  }
+}
